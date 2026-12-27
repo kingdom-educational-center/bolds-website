@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bolds — Toshkentda tarjima agentligi</title>
+  <meta name="description" content="Hujjatlar va biznes uchun yozma va ogʻzaki tarjima, notarial tasdiqlash va apostil boʻyicha yordam. Toshkent.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bolds">
+  <meta property="og:title" content="Bolds — Toshkentda tarjima agentligi">
+  <meta property="og:description" content="Hujjatlar va biznes uchun yozma va ogʻzaki tarjima, notarial tasdiqlash va apostil boʻyicha yordam. Toshkent.">
+  <meta property="og:locale" content="uz_UZ">
+  <!-- TODO: domen aniqlangach og:url, og:image va canonical qoʻshing -->
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0B1B2B">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip"></a>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="#top"><img src="assets/img/logo.svg" alt="Bolds" width="118" height="22"></a>
+      <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false" data-i18n-label="a11y.menu"><span></span><span></span></button>
+      <nav class="nav" id="nav" data-i18n-label="a11y.mainNav">
+        <div class="nav__links">
+          <a href="#services" data-i18n="nav.services"></a>
+          <a href="#languages" data-i18n="nav.languages"></a>
+          <a href="#price" data-i18n="nav.price"></a>
+          <a href="#process" data-i18n="nav.process"></a>
+          <a href="#business" data-i18n="nav.business"></a>
+          <a href="#faq" data-i18n="nav.faq"></a>
+        </div>
+        <div class="lang" role="group" data-i18n-label="a11y.language">
+          <button type="button" data-lang="uz" lang="uz">UZ</button>
+          <button type="button" data-lang="ru" lang="ru">RU</button>
+          <button type="button" data-lang="en" lang="en">EN</button>
+        </div>
+        <a class="nav__phone" id="headerPhone" hidden></a>
+        <a class="btn btn--accent nav__cta" href="#order" data-i18n="nav.quote"></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <noscript><p class="container noscript">Sayt ishlashi uchun JavaScript yoqilgan boʻlishi kerak. / Включите JavaScript. / Please enable JavaScript.</p></noscript>
+
+    <section class="hero" id="top">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow" data-i18n="hero.eyebrow"></p>
+          <h1><span data-i18n="hero.title"></span><span class="dot" aria-hidden="true"></span></h1>
+          <p class="hero__text" data-i18n="hero.text"></p>
+          <div class="actions">
+            <a class="btn btn--accent" href="#order" data-i18n="hero.ctaQuote"></a>
+            <a class="btn btn--outline" id="heroTelegram" target="_blank" rel="noopener" data-i18n="hero.ctaTelegram" hidden></a>
+          </div>
+        </div>
+        <ul class="pairs" aria-hidden="true">
+          <li><b>UZ</b><svg viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M0 6H116M110 1l7 5-7 5"/></svg><b>EN</b></li>
+          <li><b>RU</b><svg viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M0 6H116M110 1l7 5-7 5"/></svg><b>DE</b></li>
+          <li class="pairs__hot"><b>EN</b><svg viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M0 6H116M110 1l7 5-7 5"/></svg><b>UZ</b></li>
+          <li><b>UZ</b><svg viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M0 6H116M110 1l7 5-7 5"/></svg><b>中</b></li>
+          <li><b>RU</b><svg viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M0 6H116M110 1l7 5-7 5"/></svg><b>TR</b></li>
+        </ul>
+        <ul class="stats" id="stats" hidden></ul>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <header class="head"><span class="head__num" aria-hidden="true">01</span><h2 data-i18n="services.title"></h2><p data-i18n="services.sub"></p></header>
+        <ul class="cards" id="serviceList"></ul>
+      </div>
+    </section>
+
+    <section class="section section--white" id="languages">
+      <div class="container">
+        <header class="head"><span class="head__num" aria-hidden="true">02</span><h2 data-i18n="languages.title"></h2><p data-i18n="languages.sub"></p></header>
+        <ul class="langs" id="langList"></ul>
+      </div>
+    </section>
+
+    <section class="section" id="price">
+      <div class="container">
+        <header class="head"><span class="head__num" aria-hidden="true">03</span><h2 data-i18n="calc.title"></h2><p data-i18n="calc.sub"></p></header>
+        <div class="calc">
+          <form class="calc__form" id="calcForm" novalidate>
+            <div class="field"><label for="cType" data-i18n="calc.type"></label><select id="cType"></select></div>
+            <div class="row">
+              <div class="field"><label for="cFrom" data-i18n="calc.from"></label><select id="cFrom"></select></div>
+              <div class="field"><label for="cTo" data-i18n="calc.to"></label><select id="cTo"></select></div>
+            </div>
+            <div class="row">
+              <div class="field"><label for="cPages" data-i18n="calc.pages"></label><input id="cPages" type="number" inputmode="numeric" min="1" max="999" step="1" value="1"></div>
+              <div class="field"><label for="cUrgency" data-i18n="calc.urgency"></label><select id="cUrgency"></select></div>
+            </div>
+            <label class="check"><input id="cNotary" type="checkbox"><span data-i18n="calc.notary"></span></label>
+          </form>
+          <div class="calc__result">
+            <p class="calc__label" data-i18n="calc.estimate"></p>
+            <p class="calc__price" id="calcPrice" role="status" aria-live="polite"></p>
+            <p class="calc__note" data-i18n="calc.disclaimer"></p>
+            <button class="btn btn--accent" type="button" id="calcCta" data-i18n="calc.cta"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="process">
+      <div class="container">
+        <header class="head"><span class="head__num" aria-hidden="true">04</span><h2 data-i18n="process.title"></h2></header>
+        <ol class="steps" id="stepList"></ol>
+      </div>
+    </section>
+
+    <section class="section section--navy" id="business">
+      <div class="container">
+        <header class="head"><span class="head__num" aria-hidden="true">05</span><h2 data-i18n="business.title"></h2><p data-i18n="business.sub"></p></header>
+        <ul class="perks" id="perkList"></ul>
+        <a class="btn btn--accent" href="#order" data-i18n="business.cta"></a>
+      </div>
+    </section>
+
+    <section class="section" id="reviews" hidden>
+      <div class="container">
+        <h2 data-i18n="reviews.title"></h2>
+        <ul class="quotes" id="quoteList"></ul>
+        <ul class="clients" id="clientList"></ul>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container faq">
+        <h2 data-i18n="faq.title"></h2>
+        <div id="faqList"></div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="order">
+      <div class="container order">
+        <div class="order__intro">
+          <h2 data-i18n="form.title"></h2>
+          <p data-i18n="form.sub"></p>
+          <address class="contacts" id="contacts" hidden></address>
+        </div>
+        <div>
+          <form id="leadForm" novalidate>
+            <div class="row">
+              <div class="field">
+                <label for="fName" data-i18n="form.name"></label>
+                <input id="fName" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="eName">
+                <p class="error" id="eName" data-error="name"></p>
+              </div>
+              <div class="field">
+                <label for="fPhone" data-i18n="form.phone"></label>
+                <div class="phone"><span aria-hidden="true">+998</span>
+                  <input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="90 123 45 67" required aria-describedby="ePhone">
+                </div>
+                <p class="error" id="ePhone" data-error="phone"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fService" data-i18n="form.service"></label>
+              <select id="fService" name="service" required aria-describedby="eService"></select>
+              <p class="error" id="eService" data-error="service"></p>
+            </div>
+            <div class="row">
+              <div class="field"><label for="fFrom" data-i18n="calc.from"></label><select id="fFrom" name="from"></select></div>
+              <div class="field"><label for="fTo" data-i18n="calc.to"></label><select id="fTo" name="to"></select></div>
+            </div>
+            <div class="field">
+              <label for="fComment" data-i18n="form.comment"></label>
+              <textarea id="fComment" name="comment" rows="3" maxlength="600" aria-describedby="fileNote"></textarea>
+              <p class="hint" id="fileNote" data-i18n="form.fileNote"></p>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="fWebsite">Website</label>
+              <input id="fWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <button class="btn btn--accent btn--block" type="submit" id="submitBtn" data-i18n="form.submit"></button>
+          </form>
+          <div id="formResult" class="result" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#top"><img src="assets/img/logo-light.svg" alt="Bolds" width="160" height="30"></a>
+      <p data-i18n="footer.tagline"></p>
+      <ul class="footer__contacts" id="footerContacts"></ul>
+      <p class="footer__copy">© <span id="year"></span> <span id="legalName">Bolds</span></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TODO: example.com — vaqtinchalik domen. Haqiqiy domen bilan almashtiring. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.com/</loc></url>
+  <url><loc>https://example.com/?lang=ru</loc></url>
+  <url><loc>https://example.com/?lang=en</loc></url>
+</urlset>

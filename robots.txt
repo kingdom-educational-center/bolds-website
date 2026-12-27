@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: domen aniqlangach yozing:
+# Sitemap: https://example.com/sitemap.xml
