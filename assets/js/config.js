@@ -9,15 +9,15 @@ window.BOLDS_CONFIG = {
   LEAD_ENDPOINT: null,
 
   contacts: {
-    phone: "",        // TODO: asosiy telefon, masalan "+998 XX XXX XX XX"
+    phone: "+998 77 000 22 00",
     phone2: "",       // TODO: qoʻshimcha telefon
     telegram: "",     // TODO: https://t.me/... (kanal yoki menejer)
     telegramBot: "",  // TODO: https://t.me/... (arizalar boti)
     instagram: "",    // TODO: https://instagram.com/...
     email: "",        // TODO: elektron pochta
-    address: { uz: "", ru: "", en: "" }, // TODO: ofis manzili (3 tilda)
-    hours: { uz: "", ru: "", en: "" },   // TODO: ish vaqti (3 tilda)
-    mapUrl: "",       // TODO: xarita havolasi
+    address: { uz: "Toshkent, Chilonzor tumani, Furqat koʻchasi, 11A", ru: "г. Ташкент, Чиланзарский р-н, ул.\u00a0Фуркат, 11А", en: "11A Furqat street, Chilanzar district, Tashkent" },
+    hours: { uz: "", ru: "", en: "" },   // TODO: ish vaqti (09:00–17:00? tasdiqlanmagan)
+    mapUrl: "https://yandex.uz/maps/?pt=69.24510,41.30813&z=17&l=map",
     legalName: "",    // TODO: yuridik nom (MChJ ...)
   },
 
