@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 215 40" width="215" height="40" role="img" aria-label="BOLDS">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 215 40" width="215" height="40" role="img" aria-label="Bold Steps">
 <g fill="#F6F4EF"><path fill-rule="evenodd" d="M0 0H22C30 0 34 4 34 10.5C34 15 32 17.5 29 19C33 20.5 36 23.5 36 29C36 36 31 40 23 40H0ZM11 9V15.5H20C22.5 15.5 23.5 14.200 23.5 12.25S22.500 9 20 9ZM11 24V31H21C23.500 31 25 29.500 25 27.500S23.500 24 21 24Z"/><path fill-rule="evenodd" d="M62 0a20 20 0 1 1 0 40a20 20 0 1 1 0-40ZM62 11a9 9 0 1 0 0 18a9 9 0 1 0 0-18Z"/><path d="M88 0H99V30H114V40H88Z"/><path fill-rule="evenodd" d="M120 0H137C150 0 159 8 159 20S150 40 137 40H120ZM131 10V30H137C143.500 30 148 26 148 20S143.500 10 137 10Z"/></g>
 <path fill="none" stroke="#F6F4EF" stroke-width="10" d="M193.500 8.500C190 6 186 5 181.500 5C175 5 171 8 171 12.500C171 22 194.500 17.500 194.500 27.500C194.500 32.500 189.500 35 183 35C177.500 35 172.500 33.500 168.500 30.500"/>
 <rect x="204" y="29" width="11" height="11" fill="#FF5A1F"/>

@@ -126,7 +126,7 @@
       ...phones().map((p) => el("li", {}, el("a", { href: telHref(p) }, p))),
       ...[["Telegram", c.telegram || c.telegramBot], ["Instagram", c.instagram]].filter(([, url]) => url)
         .map(([label, url]) => el("li", {}, external(url, label))));
-    $("#legalName").textContent = c.legalName || "Bolds";
+    $("#legalName").textContent = c.legalName || "Bold Steps";
   }
 
   /* ---------- SEO ---------- */
@@ -148,7 +148,7 @@
     const data = {
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
-      name: "Bolds",
+      name: "Bold Steps",
       description,
       legalName: c.legalName,
       telephone: phones(),

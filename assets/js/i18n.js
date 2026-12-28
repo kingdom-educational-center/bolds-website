@@ -2,7 +2,7 @@
 window.BOLDS_I18N = {
   uz: {
     meta: {
-      title: "Bolds — Toshkentda tarjima agentligi",
+      title: "Bold Steps — Toshkentda tarjima agentligi",
       description: "Hujjatlar va biznes uchun yozma va ogʻzaki tarjima, notarial tasdiqlash va apostil boʻyicha yordam. Toshkent.",
       ogLocale: "uz_UZ",
     },
@@ -125,7 +125,7 @@ window.BOLDS_I18N = {
 
   ru: {
     meta: {
-      title: "Bolds — бюро переводов в Ташкенте",
+      title: "Bold Steps — бюро переводов в Ташкенте",
       description: "Письменный и устный перевод для бизнеса и документов, помощь с нотариальным заверением и апостилем. Ташкент.",
       ogLocale: "ru_RU",
     },
@@ -248,7 +248,7 @@ window.BOLDS_I18N = {
 
   en: {
     meta: {
-      title: "Bolds — translation agency in Tashkent",
+      title: "Bold Steps — translation agency in Tashkent",
       description: "Written translation and interpreting for business and official documents, with notarization and apostille assistance. Tashkent.",
       ogLocale: "en_US",
     },
