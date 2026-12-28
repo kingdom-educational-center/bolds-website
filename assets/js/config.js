@@ -21,15 +21,18 @@ window.BOLDS_CONFIG = {
     legalName: "",    // TODO: yuridik nom (MChJ ...)
   },
 
-  // Hero ostidagi raqamlar. Faqat haqiqiy maʼlumot yozing. Boʻsh boʻlsa, qator yashiriladi.
+  // Hero ostidagi kartalar. Tillar soni, xizmatlar soni va ish vaqti avtomatik chiqadi.
+  // Bu yerga qoʻshimcha, faqat haqiqiy raqamlar yoziladi.
   // Namuna: { value: "10", label: { uz: "yil tajriba", ru: "лет опыта", en: "years of experience" } }
   stats: [],
 
-  // Fikrlar. Faqat haqiqiy va ruxsat olingan. Boʻsh boʻlsa, koʻrsatilmaydi.
+  // Fikrlar. Faqat haqiqiy va ruxsat olingan. Boʻsh boʻlsa, boʻlim yashiriladi.
   // Namuna: { text: { uz: "", ru: "", en: "" }, name: "", role: "" }
-  testimonials: [],
+  reviews: [],
 
-  // Mijoz tashkilotlar nomlari (faqat ruxsati bilan). Namuna: "Tashkilot nomi"
+  // Mijoz tashkilotlar (faqat ruxsati bilan). Boʻsh boʻlsa, boʻlim yashiriladi.
+  // Namuna: "Tashkilot nomi" yoki logotip bilan:
+  // { name: "Tashkilot nomi", logo: "assets/img/clients/nom.svg", width: 160, height: 48 }
   clients: [],
 
   // group — narx guruhi (pricing.perPage kaliti).

@@ -47,6 +47,35 @@
   const telegramUrl = () => config.contacts.telegramBot || config.contacts.telegram;
   const phones = () => [config.contacts.phone, config.contacts.phone2].filter(Boolean);
 
+  const pad2 = (n) => String(n).padStart(2, "0");
+
+  // 24x24 stroke icons (constant markup only)
+  const ICONS = {
+    written: '<path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/>',
+    notary: '<circle cx="12" cy="9" r="6"/><path d="m9.500 9 1.8 1.8L14.5 7.600M8.500 14l-1.500 7 5-2.500 5 2.500-1.500-7"/>',
+    apostille: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    specialized: '<path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
+    interpreting: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    localization: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M3 9h18"/>',
+    pin: '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    telegram: '<path d="M21 4 3 11l6 2 2 6 3-4 5 4zM9 13l12-9"/>',
+    instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  };
+  // categories of the services table; ids not listed here fall into the first one
+  const GROUPS = [
+    { id: "documents", icon: "written", services: ["written", "notary", "apostille"] },
+    { id: "business", icon: "specialized", services: ["specialized"] },
+    { id: "spoken", icon: "interpreting", services: ["interpreting"] },
+    { id: "digital", icon: "localization", services: ["localization"] },
+  ];
+
+  function icon(name) {
+    const span = el("span", { "aria-hidden": "true" });
+    span.innerHTML = '<svg viewBox="0 0 24 24">' + ICONS[name] + "</svg>";
+    return span.firstChild;
+  }
+
   /* ---------- rendering ---------- */
 
   function fillSelect(select, options, fallback) {
@@ -69,14 +98,28 @@
   }
 
   function renderLists() {
-    $("#serviceList").replaceChildren(...config.services.map((id) =>
-      el("li", {}, el("h3", {}, t("services.items." + id + ".name")), el("p", {}, t("services.items." + id + ".text")))));
+    const grouped = GROUPS.flatMap((g) => g.services);
+    $("#serviceList").replaceChildren(...GROUPS.map((group, i) => {
+      const ids = config.services.filter((id) => group.services.includes(id) || (i === 0 && !grouped.includes(id)));
+      if (!ids.length) return null;
+      return el("li", { class: "cat" },
+        el("div", { class: "cat__name" }, icon(group.icon), el("h3", {}, t("services.groups." + group.id))),
+        el("ul", { class: "cat__items" }, ...ids.map((id) => {
+          const name = t("services.items." + id + ".name");
+          return el("li", {},
+            el("a", { href: "#order", "data-service": id, "aria-label": name + " — " + t("services.order") }, name),
+            el("p", {}, t("services.items." + id + ".points").join(" · ")));
+        })));
+    }).filter(Boolean));
     $("#langList").replaceChildren(...config.languages.map((l) =>
       el("li", {}, el("b", { "aria-hidden": "true" }, l.code), el("span", {}, l.name[lang]))));
-    $("#stepList").replaceChildren(...t("process.items").map((item, i) =>
-      el("li", {}, el("b", { "aria-hidden": "true" }, "0" + (i + 1)), el("h3", {}, item.title), el("p", {}, item.text))));
+    const steps = t("process.items");
+    $("#stepList").replaceChildren(...steps.map((item, i) =>
+      el("li", {}, el("b", { "aria-hidden": "true" }, String(i + 1)), el("h3", {}, item.title))));
+    $("#stepText").replaceChildren(...steps.map((item) => el("li", {}, item.text)));
     $("#perkList").replaceChildren(...t("business.items").map((item) =>
       el("li", {}, el("h3", {}, item.title), el("p", {}, item.text))));
+    $("#heroPoints").replaceChildren(...t("form.points").map((p) => el("li", {}, p)));
 
     const open = $$("#faqList details").map((d) => d.open);
     $("#faqList").replaceChildren(...t("faq.items").map((item, i) => {
@@ -85,47 +128,117 @@
       return details;
     }));
 
-    $("#stats").hidden = !config.stats.length;
-    $("#stats").replaceChildren(...config.stats.map((s) =>
-      el("li", {}, el("strong", {}, s.value), el("span", {}, local(s.label)))));
+    // only facts that follow from the config, plus the manually confirmed ones in config.stats
+    const hours = local(config.contacts.hours);
+    const stats = [
+      { value: config.languages.length, label: t("stats.languages") },
+      { value: config.services.length, label: t("stats.services") },
+      // "Du–Ju 09:00–17:00" -> big time, small days
+      hours ? { value: hours.slice(hours.indexOf(" ") + 1), label: t("contacts.hours") + (hours.includes(" ") ? ", " + hours.slice(0, hours.indexOf(" ")) : ""), wide: true } : null,
+      ...config.stats.map((s) => ({ value: s.value, label: local(s.label) })),
+    ].filter((s) => s && s.value);
+    $("#stats").hidden = !stats.length;
+    $("#stats").replaceChildren(...stats.map((s) =>
+      el("li", { class: s.wide ? "facts__wide" : "" }, el("strong", {}, String(s.value)), el("span", {}, s.label))));
 
-    $("#reviews").hidden = !config.testimonials.length && !config.clients.length;
-    $("#quoteList").replaceChildren(...config.testimonials.map((q) =>
+    $("#clients").hidden = !config.clients.length;
+    $("#clientList").replaceChildren(...config.clients.map((client) =>
+      el("li", {}, client.logo
+        ? el("img", { src: client.logo, alt: client.name, width: client.width || 160, height: client.height || 48, loading: "lazy" })
+        : client.name || client)));
+
+    $("#reviews").hidden = !config.reviews.length;
+    $("#quoteList").replaceChildren(...config.reviews.map((q) =>
       el("li", {}, el("blockquote", {}, local(q.text)),
         el("footer", {}, [local(q.name), local(q.role)].filter(Boolean).join(", ")))));
-    $("#clientList").replaceChildren(...config.clients.map((name) => el("li", {}, name)));
+  }
+
+  // the third-party map is requested only once the visitor gets close to it
+  let mapSrc = "";
+  let mapNear = !("IntersectionObserver" in window);
+  function loadMap() {
+    const frame = $("#map");
+    if (mapSrc && frame.getAttribute("src") !== mapSrc) frame.setAttribute("src", mapSrc);
+  }
+  if (!mapNear) {
+    const watcher = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      watcher.disconnect();
+      mapNear = true;
+      loadMap();
+    }, { rootMargin: "200px" });
+    watcher.observe($("#mapBox"));
+  }
+
+  // shows the map only when mapUrl carries a "pt=lng,lat" point
+  function renderMap() {
+    let point = null;
+    try { point = new URL(config.contacts.mapUrl).searchParams.get("pt"); } catch (e) { /* no map */ }
+    $("#mapBox").hidden = !point;
+    if (!point) return;
+    const src = "https://yandex.uz/map-widget/v1/?" + new URLSearchParams({
+      ll: point, z: "16", pt: point + ",pm2rdm", lang: { uz: "uz_UZ", ru: "ru_RU", en: "en_US" }[lang],
+    });
+    const frame = $("#map");
+    frame.title = t("contacts.map");
+    mapSrc = src;
+    if (mapNear) loadMap();
   }
 
   // missing values are simply not rendered
   function renderContacts() {
     const c = config.contacts;
-    const header = $("#headerPhone");
-    header.hidden = !c.phone;
-    if (c.phone) { header.href = telHref(c.phone); header.textContent = c.phone; }
+    ["#headerPhone", "#menuPhone", "#heroPhone"].forEach((id) => {
+      const a = $(id);
+      a.hidden = !c.phone;
+      if (c.phone) { a.href = telHref(c.phone); a.textContent = c.phone; }
+    });
+    $("#headerHours").textContent = local(c.hours);
 
-    const hero = $("#heroTelegram");
-    hero.hidden = !telegramUrl();
-    if (telegramUrl()) hero.href = telegramUrl();
+    ["#heroTelegram", "#noteTelegram"].forEach((id) => {
+      const a = $(id);
+      a.hidden = !telegramUrl();
+      if (telegramUrl()) a.href = telegramUrl();
+    });
 
-    const row = (label, ...values) => el("div", {}, el("span", {}, label), ...values);
-    const link = (label, url, text) => (url ? row(label, external(url, text || handle(url))) : null);
-    const rows = [
-      ...phones().map((p) => row(t("contacts.phone"), el("a", { href: telHref(p) }, p))),
-      link(t("contacts.bot"), c.telegramBot),
-      link("Telegram", c.telegram),
-      link("Instagram", c.instagram),
-      c.email ? row("Email", el("a", { href: "mailto:" + c.email }, c.email)) : null,
-      local(c.address) ? row(t("contacts.address"), el("b", {}, local(c.address))) : null,
-      local(c.hours) ? row(t("contacts.hours"), el("b", {}, local(c.hours))) : null,
-      link(t("contacts.map"), c.mapUrl, t("contacts.openMap")),
-    ].filter(Boolean);
-    $("#contacts").replaceChildren(...rows);
-    $("#contacts").hidden = !rows.length;
+    const row = (label, ...value) => el("div", {}, el("span", {}, label), el("div", {}, ...value));
+    $("#contacts").replaceChildren(...[
+      local(c.address) ? row(t("contacts.address"), local(c.address)) : null,
+      local(c.hours) ? row(t("contacts.hours"), local(c.hours)) : null,
+      phones().length ? row(t("contacts.phone"), ...phones().map((p) => el("a", { href: telHref(p) }, p))) : null,
+    ].filter(Boolean));
 
-    $("#footerContacts").replaceChildren(
-      ...phones().map((p) => el("li", {}, el("a", { href: telHref(p) }, p))),
-      ...[["Telegram", c.telegram || c.telegramBot], ["Instagram", c.instagram]].filter(([, url]) => url)
-        .map(([label, url]) => el("li", {}, external(url, label))));
+    const pill = (url, name, text) => {
+      if (!url) return null;
+      const a = external(url, text);
+      a.prepend(icon(name));
+      return a;
+    };
+    let point = null;
+    try { point = new URL(c.mapUrl).searchParams.get("pt"); } catch (e) { /* no map */ }
+    const google = point ? "https://www.google.com/maps/search/?api=1&query=" + point.split(",").reverse().join(",") : "";
+    const mail = c.email ? el("a", { href: "mailto:" + c.email }, c.email) : null;
+    if (mail) mail.prepend(icon("mail"));
+    $("#mapLinks").replaceChildren(...[
+      pill(google, "pin", "Google Maps"),
+      pill(c.mapUrl, "pin", "Yandex Maps"),
+      pill(c.telegramBot, "telegram", t("contacts.bot")),
+      pill(c.telegram, "telegram", "Telegram"),
+      pill(c.instagram, "instagram", "Instagram"),
+      mail,
+    ].filter(Boolean));
+
+    $("#footerContacts").replaceChildren(...phones().map((p) => el("li", {}, el("a", { href: telHref(p) }, p))));
+    const social = [["Telegram", "telegram", c.telegram || c.telegramBot], ["Instagram", "instagram", c.instagram]]
+      .filter(([, , url]) => url)
+      .map(([label, name, url]) => {
+        const a = external(url, "");
+        a.setAttribute("aria-label", label);
+        a.append(icon(name));
+        return el("li", {}, a);
+      });
+    $("#socialList").replaceChildren(...social);
+    $("#footerSocial").hidden = !social.length;
     $("#legalName").textContent = c.legalName || "Bold Steps";
   }
 
@@ -226,6 +339,8 @@
     renderLists();
     renderSelects();
     renderContacts();
+    renderMap();
+    $("#price").hidden = $("#navPrice").hidden = !config.pricing.enabled;
     renderPrice();
     Object.keys(errors).forEach(showError);
     if (sending) $("#submitBtn").textContent = t("form.sending");
@@ -263,6 +378,10 @@
     }
   });
   document.addEventListener("click", (e) => { if (!e.target.closest(".header")) setMenu(false); });
+  // tabbing out of the open menu closes it, so focus never hides behind it
+  $(".header").addEventListener("focusout", (e) => {
+    if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMenu(false);
+  });
   $$(".lang button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
 
   $("#calcForm").addEventListener("input", renderPrice);
@@ -288,8 +407,8 @@
     return [digits.slice(0, 2), digits.slice(2, 5), digits.slice(5, 7), digits.slice(7, 9)].filter(Boolean).join(" ");
   }
 
-  fields.phone.addEventListener("input", () => {
-    const input = fields.phone;
+  function maskPhone(event) {
+    const input = event.target;
     const before = input.value.slice(0, input.selectionStart).replace(/\D/g, "").length;
     const all = input.value.replace(/\D/g, "").length;
     input.value = formatPhone(phoneDigits(input.value).slice(0, 9));
@@ -300,7 +419,8 @@
       }
       input.setSelectionRange(pos, pos);
     }
-  });
+  }
+  fields.phone.addEventListener("input", maskPhone);
 
   function showError(field) {
     const key = errors[field];
@@ -397,6 +517,8 @@
     $("#formResult").scrollIntoView({ block: "nearest" });
   }
 
+  const replyName = () => ($('input[name="reply"]:checked').value === "Call" ? t("card.replyCall") : "Telegram");
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (sending || !validate()) return;
@@ -410,7 +532,7 @@
       service: fields.service.value,
       from: $("#fFrom").value,
       to: $("#fTo").value,
-      comment: $("#fComment").value.trim(),
+      comment: [t("card.reply") + ": " + replyName(), $("#fComment").value.trim()].filter(Boolean).join("\n"),
       lang,
       source: "website",
     };
@@ -420,6 +542,7 @@
     const button = $("#submitBtn");
     sending = true;
     button.disabled = true;
+    button.setAttribute("aria-busy", "true");
     button.textContent = t("form.sending");
     result = null;
     renderResult();
@@ -441,11 +564,36 @@
     clearTimeout(timer);
     sending = false;
     button.disabled = false;
+    button.removeAttribute("aria-busy");
     button.textContent = t("form.submit");
     if (ok) form.reset();
     finish(ok ? "ok" : "error", data);
   });
 
+  /* ---------- services table ---------- */
+
+  // a service name picks it in the form; the anchor itself does the scrolling
+  $("#serviceList").addEventListener("click", (event) => {
+    const link = event.target.closest("a[data-service]");
+    if (!link) return;
+    event.preventDefault();
+    if (sending) return;
+    result = null;
+    renderResult();
+    fields.service.value = link.dataset.service;
+    setError("service", null);
+    $("#order").scrollIntoView();
+    fields.service.focus({ preventScroll: true });
+  });
+
+  /* ---------- back to top ---------- */
+
+  const toTop = $("#toTop");
+  const toggleTop = () => { toTop.hidden = window.scrollY < 600; };
+  window.addEventListener("scroll", toggleTop, { passive: true });
+  toggleTop();
+
   $("#year").textContent = new Date().getFullYear();
   render();
+  document.documentElement.classList.remove("i18n-pending");
 })();

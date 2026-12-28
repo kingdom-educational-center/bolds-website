@@ -17,6 +17,7 @@ assets/css/style.css       dizayn (rang va shrift tokenlari fayl boshida)
 assets/js/config.js        kontaktlar, raqamlar, fikrlar, tillar, narxlar, LEAD_ENDPOINT
 assets/js/i18n.js          barcha matnlar (uz / ru / en)
 assets/js/main.js          chizish, til almashtirish, kalkulyator, forma, JSON-LD
+assets/fonts/              Onest (woff2)
 assets/img/                logo.svg, logo-light.svg (toʻq fon), favicon.svg
 robots.txt, sitemap.xml    domen aniqlangach toʻldiriladi
 ```
@@ -26,7 +27,7 @@ robots.txt, sitemap.xml    domen aniqlangach toʻldiriladi
 `assets/js/config.js`:
 
 - **Kontaktlar**: `contacts`. Boʻsh qiymat saytda koʻrsatilmaydi. JSON-LD ham shu yerdan avtomatik yigʻiladi.
-- **Raqamlar, fikrlar, mijozlar**: `stats`, `testimonials`, `clients`. Boʻsh boʻlsa, blok yashirin. Faqat haqiqiy va ruxsat olingan maʼlumot yozing.
+- **Raqamlar, fikrlar, mijozlar**: `stats`, `reviews`, `clients`. Boʻsh boʻlsa, blok yashirin (tillar soni, xizmatlar soni va ish vaqti kartalari avtomatik chiqadi). Faqat haqiqiy va ruxsat olingan maʼlumot yozing.
 - **Tillar**: `languages` (kod, narx guruhi, uch tildagi nom).
 - **Xizmatlar**: `services` ga `id` qoʻshing va `i18n.js` da uch tilda `services.items` ni yozing.
 
@@ -34,7 +35,7 @@ Matnlar va FAQ: `assets/js/i18n.js` (uchala tilni birga oʻzgartiring). oʻ va g
 
 ### Narxlar
 
-`pricing.enabled: false` — kalkulyator "Narx soʻrov boʻyicha" deb koʻrsatadi. Hozirgi raqamlar **namuna**. Haqiqiy narxlarni yozgach, `enabled: true` qiling.
+`pricing.enabled: false` — kalkulyator boʻlimi va menyudagi "Narx" havolasi yashirin. Hozirgi raqamlar **namuna**. Haqiqiy narxlarni yozgach, `enabled: true` qiling.
 
 Formula: `max(ikki tilning sahifa narxi) × hujjat koeffitsiyenti × sahifalar × shoshilinchlik + notarial toʻlov`, 1000 soʻmgacha yaxlitlanadi.
 
@@ -52,10 +53,15 @@ Server boshqa domenda boʻlsa, CORS ruxsati kerak. Tekshiruv va spamdan himoyani
 
 ## Brend qoidalari
 
-- Ranglar: siyoh koʻk `#0B1B2B`, oq-krem `#F6F4EF`, signal toʻq sariq `#FF5A1F`, chiziqlar `#D9D5CC`.
-- `#FF5A1F` kam ishlatiladi (tugma, urgʻu). Ochiq fonda matn uchun toʻqroq `#B23C0D` (kontrast AA). Tugma matni siyoh koʻk.
-- Shriftlar (Google Fonts): Unbounded 600/700 (sarlavhalar), Manrope 400/500/700 (matn).
-- Uslub: katta tipografika, ingichka chiziqlar, raqamlangan boʻlimlar, keskin burchaklar. Stok rasm ishlatilmaydi.
+- Yorugʻ korporativ uslub: hero foni `#EAEFF3`, boshqa boʻlimlar oq / `#F6F8FA`, matn `#0B1B2B`, ikkinchi darajali matn `#4C5865`.
+- Yagona urgʻu rangi toʻq sariq `#FF5A1F` (tugma matni toʻq — kontrast uchun); oq fonda mayda matn uchun `#C7410F`. Promo band va footer `#0B1B2B`.
+- Shrift saytning oʻzida (`assets/fonts/`, OFL): Onest 400–800.
+- Uslub: ingichka chiziqli jadval va roʻyxatlar, 6px radius. Stok rasm ishlatilmaydi.
+- Bitta forma: hero dagi "Narxini bilib oling" kartasi (`#order`). "Javobni qayerga beraylik" tanlovi `comment` maydoniga qoʻshib yuboriladi.
+
+## Statik (zaxira) matn
+
+`index.html` ichida oʻzbekcha matnlar va roʻyxatlar (xizmatlar, tillar, qadamlar, FAQ, raqamlar, telefon) oldindan yozilgan: sahifa sakramaydi va JavaScriptsiz ham oʻqiladi. JavaScript ularni `i18n.js` va `config.js` dan qayta chizadi. Matn yoki telefonni oʻzgartirsangiz, `index.html` dagi nusxasini ham yangilang.
 
 ## Deploy
 

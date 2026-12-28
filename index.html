@@ -12,37 +12,53 @@
   <meta property="og:locale" content="uz_UZ">
   <!-- TODO: domen aniqlangach og:url, og:image va canonical qoʻshing -->
   <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#0B1B2B">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@600;700&display=swap">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // ru/en: keep the Uzbek fallback text from flashing before the strings are swapped
+    (function (d) {
+      var l = new URLSearchParams(location.search).get("lang");
+      if (!l) { try { l = localStorage.getItem("bolds.lang"); } catch (e) {} }
+      if (l === "ru" || l === "en") {
+        d.classList.add("i18n-pending");
+        setTimeout(function () { d.classList.remove("i18n-pending"); }, 3000);
+      }
+    })(document.documentElement);
+  </script>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="a11y.skip"></a>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Asosiy qismga oʻtish</a>
 
   <header class="header">
     <div class="container header__inner">
-      <a class="brand" href="#top"><img src="assets/img/logo.svg" alt="Bold Steps" width="118" height="22"></a>
-      <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false" data-i18n-label="a11y.menu"><span></span><span></span></button>
-      <nav class="nav" id="nav" data-i18n-label="a11y.mainNav">
+      <a class="brand" href="#top"><img src="assets/img/logo.svg" alt="Bold Steps" width="129" height="24"></a>
+      <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false" data-i18n-label="a11y.menu" aria-label="Menyu"><span></span><span></span></button>
+      <nav class="nav" id="nav" data-i18n-label="a11y.mainNav" aria-label="Asosiy menyu">
         <div class="nav__links">
-          <a href="#services" data-i18n="nav.services"></a>
-          <a href="#languages" data-i18n="nav.languages"></a>
-          <a href="#price" data-i18n="nav.price"></a>
-          <a href="#process" data-i18n="nav.process"></a>
-          <a href="#business" data-i18n="nav.business"></a>
-          <a href="#faq" data-i18n="nav.faq"></a>
+          <a href="#services" data-i18n="nav.services">Xizmatlar</a>
+          <a href="#price" id="navPrice" data-i18n="nav.price" hidden>Narx</a>
+          <a href="#process" data-i18n="nav.process">Jarayon</a>
+          <a href="#business" data-i18n="nav.business">Biznesga</a>
+          <a href="#faq" data-i18n="nav.faq">Savollar</a>
+          <a href="#contact" data-i18n="nav.contacts">Aloqa</a>
         </div>
-        <div class="lang" role="group" data-i18n-label="a11y.language">
+        <div class="lang" role="group" data-i18n-label="a11y.language" aria-label="Sayt tili">
           <button type="button" data-lang="uz" lang="uz">UZ</button>
           <button type="button" data-lang="ru" lang="ru">RU</button>
           <button type="button" data-lang="en" lang="en">EN</button>
         </div>
-        <a class="nav__phone" id="headerPhone" hidden></a>
-        <a class="btn btn--accent nav__cta" href="#order" data-i18n="nav.quote"></a>
+        <a class="nav__phone" id="menuPhone" href="tel:+998770002200">+998 77 000 22 00</a>
       </nav>
+      <p class="header__contact">
+        <a id="headerPhone" href="tel:+998770002200">+998 77 000 22 00</a>
+        <span id="headerHours">Du–Ju 09:00–17:00</span>
+      </p>
     </div>
   </header>
 
@@ -52,139 +68,171 @@
     <section class="hero" id="top">
       <div class="container hero__inner">
         <div class="hero__copy">
-          <p class="eyebrow" data-i18n="hero.eyebrow"></p>
-          <h1><span data-i18n="hero.title"></span><span class="dot" aria-hidden="true"></span></h1>
-          <p class="hero__text" data-i18n="hero.text"></p>
+          <h1 data-i18n="hero.title">Biznes va hujjatlar uchun aniq tarjima</h1>
+          <p class="hero__sub" data-i18n="hero.sub">Yozma va ogʻzaki tarjima · Toshkent</p>
+          <ul class="dashes" id="heroPoints"><li>Narx va muddat oldindan kelishiladi</li><li>Kerak boʻlsa, notarial tasdiqlaymiz</li><li>Tashkilotlar bilan NDA imzolash mumkin</li></ul>
           <div class="actions">
-            <a class="btn btn--accent" href="#order" data-i18n="hero.ctaQuote"></a>
-            <a class="btn btn--outline" id="heroTelegram" target="_blank" rel="noopener" data-i18n="hero.ctaTelegram" hidden></a>
+            <a class="btn btn--outline" id="heroTelegram" target="_blank" rel="noopener" data-i18n="hero.ctaTelegram" hidden>Telegramda yozish</a>
+            <a class="btn btn--outline" id="heroPhone" href="tel:+998770002200">+998 77 000 22 00</a>
           </div>
         </div>
-        <ul class="pairs" aria-hidden="true">
-          <li><b>UZ</b><svg viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M0 6H116M110 1l7 5-7 5"/></svg><b>EN</b></li>
-          <li><b>RU</b><svg viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M0 6H116M110 1l7 5-7 5"/></svg><b>DE</b></li>
-          <li class="pairs__hot"><b>EN</b><svg viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M0 6H116M110 1l7 5-7 5"/></svg><b>UZ</b></li>
-          <li><b>UZ</b><svg viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M0 6H116M110 1l7 5-7 5"/></svg><b>中</b></li>
-          <li><b>RU</b><svg viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M0 6H116M110 1l7 5-7 5"/></svg><b>TR</b></li>
-        </ul>
-        <ul class="stats" id="stats" hidden></ul>
-      </div>
-    </section>
-
-    <section class="section" id="services">
-      <div class="container">
-        <header class="head"><span class="head__num" aria-hidden="true">01</span><h2 data-i18n="services.title"></h2><p data-i18n="services.sub"></p></header>
-        <ul class="cards" id="serviceList"></ul>
-      </div>
-    </section>
-
-    <section class="section section--white" id="languages">
-      <div class="container">
-        <header class="head"><span class="head__num" aria-hidden="true">02</span><h2 data-i18n="languages.title"></h2><p data-i18n="languages.sub"></p></header>
-        <ul class="langs" id="langList"></ul>
-      </div>
-    </section>
-
-    <section class="section" id="price">
-      <div class="container">
-        <header class="head"><span class="head__num" aria-hidden="true">03</span><h2 data-i18n="calc.title"></h2><p data-i18n="calc.sub"></p></header>
-        <div class="calc">
-          <form class="calc__form" id="calcForm" novalidate>
-            <div class="field"><label for="cType" data-i18n="calc.type"></label><select id="cType"></select></div>
-            <div class="row">
-              <div class="field"><label for="cFrom" data-i18n="calc.from"></label><select id="cFrom"></select></div>
-              <div class="field"><label for="cTo" data-i18n="calc.to"></label><select id="cTo"></select></div>
-            </div>
-            <div class="row">
-              <div class="field"><label for="cPages" data-i18n="calc.pages"></label><input id="cPages" type="number" inputmode="numeric" min="1" max="999" step="1" value="1"></div>
-              <div class="field"><label for="cUrgency" data-i18n="calc.urgency"></label><select id="cUrgency"></select></div>
-            </div>
-            <label class="check"><input id="cNotary" type="checkbox"><span data-i18n="calc.notary"></span></label>
-          </form>
-          <div class="calc__result">
-            <p class="calc__label" data-i18n="calc.estimate"></p>
-            <p class="calc__price" id="calcPrice" role="status" aria-live="polite"></p>
-            <p class="calc__note" data-i18n="calc.disclaimer"></p>
-            <button class="btn btn--accent" type="button" id="calcCta" data-i18n="calc.cta"></button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--white" id="process">
-      <div class="container">
-        <header class="head"><span class="head__num" aria-hidden="true">04</span><h2 data-i18n="process.title"></h2></header>
-        <ol class="steps" id="stepList"></ol>
-      </div>
-    </section>
-
-    <section class="section section--navy" id="business">
-      <div class="container">
-        <header class="head"><span class="head__num" aria-hidden="true">05</span><h2 data-i18n="business.title"></h2><p data-i18n="business.sub"></p></header>
-        <ul class="perks" id="perkList"></ul>
-        <a class="btn btn--accent" href="#order" data-i18n="business.cta"></a>
-      </div>
-    </section>
-
-    <section class="section" id="reviews" hidden>
-      <div class="container">
-        <h2 data-i18n="reviews.title"></h2>
-        <ul class="quotes" id="quoteList"></ul>
-        <ul class="clients" id="clientList"></ul>
-      </div>
-    </section>
-
-    <section class="section" id="faq">
-      <div class="container faq">
-        <h2 data-i18n="faq.title"></h2>
-        <div id="faqList"></div>
-      </div>
-    </section>
-
-    <section class="section section--white" id="order">
-      <div class="container order">
-        <div class="order__intro">
-          <h2 data-i18n="form.title"></h2>
-          <p data-i18n="form.sub"></p>
-          <address class="contacts" id="contacts" hidden></address>
-        </div>
-        <div>
+        <div class="quote" id="order">
+          <h2 data-i18n="card.title">Narxini bilib oling</h2>
+          <p class="quote__sub" data-i18n="form.sub">Maʼlumot qoldiring — narx va muddatni aniqlashtiramiz.</p>
           <form id="leadForm" novalidate>
+            <div class="note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4zM9 13l12-9"/></svg>
+              <p id="fileNote"><strong data-i18n="card.fileTitle">Faylni Telegram orqali yuboring</strong><span data-i18n="card.fileText">Forma fayl qabul qilmaydi.</span></p>
+              <a class="note__btn" id="noteTelegram" target="_blank" rel="noopener" hidden>Telegram</a>
+            </div>
+            <div class="field">
+              <label for="fService" data-i18n="form.service">Xizmat</label>
+              <select id="fService" name="service" required aria-describedby="eService"></select>
+              <p class="error" id="eService" data-error="service"></p>
+            </div>
+            <div class="row row--pair">
+              <div class="field"><label for="fFrom" data-i18n="calc.from">Qaysi tildan</label><select id="fFrom" name="from"></select></div>
+              <div class="field"><label for="fTo" data-i18n="calc.to">Qaysi tilga</label><select id="fTo" name="to"></select></div>
+            </div>
+            <fieldset class="reply">
+              <legend data-i18n="card.reply">Javobni qayerga beraylik</legend>
+              <div class="reply__options">
+                <label><input type="radio" name="reply" value="Telegram" checked><span>Telegram</span></label>
+                <label><input type="radio" name="reply" value="Call"><span data-i18n="card.replyCall">Qoʻngʻiroq</span></label>
+              </div>
+            </fieldset>
             <div class="row">
               <div class="field">
-                <label for="fName" data-i18n="form.name"></label>
-                <input id="fName" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="eName">
-                <p class="error" id="eName" data-error="name"></p>
-              </div>
-              <div class="field">
-                <label for="fPhone" data-i18n="form.phone"></label>
+                <label for="fPhone" data-i18n="form.phone">Telefon raqamingiz</label>
                 <div class="phone"><span aria-hidden="true">+998</span>
                   <input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="90 123 45 67" required aria-describedby="ePhone">
                 </div>
                 <p class="error" id="ePhone" data-error="phone"></p>
               </div>
+              <div class="field">
+                <label for="fName" data-i18n="form.name">Ismingiz</label>
+                <input id="fName" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="eName">
+                <p class="error" id="eName" data-error="name"></p>
+              </div>
             </div>
             <div class="field">
-              <label for="fService" data-i18n="form.service"></label>
-              <select id="fService" name="service" required aria-describedby="eService"></select>
-              <p class="error" id="eService" data-error="service"></p>
-            </div>
-            <div class="row">
-              <div class="field"><label for="fFrom" data-i18n="calc.from"></label><select id="fFrom" name="from"></select></div>
-              <div class="field"><label for="fTo" data-i18n="calc.to"></label><select id="fTo" name="to"></select></div>
-            </div>
-            <div class="field">
-              <label for="fComment" data-i18n="form.comment"></label>
-              <textarea id="fComment" name="comment" rows="3" maxlength="600" aria-describedby="fileNote"></textarea>
-              <p class="hint" id="fileNote" data-i18n="form.fileNote"></p>
+              <label for="fComment" data-i18n="form.comment">Izoh (ixtiyoriy)</label>
+              <textarea id="fComment" name="comment" rows="2" maxlength="600" aria-describedby="fileNote"></textarea>
             </div>
             <div class="hp" aria-hidden="true">
               <label for="fWebsite">Website</label>
               <input id="fWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
             </div>
-            <button class="btn btn--accent btn--block" type="submit" id="submitBtn" data-i18n="form.submit"></button>
+            <button class="btn btn--accent btn--block" type="submit" id="submitBtn" data-i18n="form.submit">Soʻrov yuborish</button>
           </form>
           <div id="formResult" class="result" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <header class="head"><h2 data-i18n="services.title">Xizmatlar</h2><p data-i18n="services.sub">Bitta hujjatdan tortib tashkilot uchun doimiy tarjimagacha.</p></header>
+        <ul class="table" id="serviceList"><li class="cat"><div class="cat__name"><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"></path></svg><h3>Hujjatlar</h3></div><ul class="cat__items"><li><a href="#order" data-service="written" aria-label="Hujjatlarning yozma tarjimasi — Buyurtma berish">Hujjatlarning yozma tarjimasi</a><p>Pasport va guvohnoma · Diplom va maʼlumotnoma · Xat va boshqa hujjatlar</p></li><li><a href="#order" data-service="notary" aria-label="Notarial tasdiqlangan tarjima — Buyurtma berish">Notarial tasdiqlangan tarjima</a><p>Rasmiy idoralarga topshiriladigan tarjima · Notarial tasdiqlashga tayyorlab beramiz</p></li><li><a href="#order" data-service="apostille" aria-label="Apostil va legallashtirish boʻyicha yordam — Buyurtma berish">Apostil va legallashtirish boʻyicha yordam</a><p>Hujjat chet elda qabul qilinishi uchun kerakli tartibni aniqlaymiz · Rasmiylashtirishda yordam beramiz</p></li></ul></li><li class="cat"><div class="cat__name"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"></path></svg><h3>Biznes va yuridik</h3></div><ul class="cat__items"><li><a href="#order" data-service="specialized" aria-label="Yuridik, moliyaviy va texnik tarjima — Buyurtma berish">Yuridik, moliyaviy va texnik tarjima</a><p>Shartnoma va ustav · Hisobot, yoʻriqnoma va texnik hujjatlar · Sohaga mos atamalar</p></li></ul></li><li class="cat"><div class="cat__name"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg><h3>Ogʻzaki</h3></div><ul class="cat__items"><li><a href="#order" data-service="interpreting" aria-label="Sinxron va ketma-ket tarjima — Buyurtma berish">Sinxron va ketma-ket tarjima</a><p>Muzokaralar va konferensiyalar · Taqdimotlar va tadbirlar uchun tarjimonlar</p></li></ul></li><li class="cat"><div class="cat__name"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4M3 9h18"></path></svg><h3>Raqamli</h3></div><ul class="cat__items"><li><a href="#order" data-service="localization" aria-label="Sayt va marketing materiallari lokalizatsiyasi — Buyurtma berish">Sayt va marketing materiallari lokalizatsiyasi</a><p>Sayt va ilova · Katalog va reklama matnlari · Auditoriyangiz tiliga moslashtirish</p></li></ul></li></ul>
+      </div>
+    </section>
+
+    <section class="section" id="price" hidden>
+      <div class="container">
+        <header class="head"><h2 data-i18n="calc.title">Narx hisoblash</h2><p data-i18n="calc.sub">Parametrlarni tanlang va soʻrov yuboring.</p></header>
+        <div class="calc">
+          <form class="calc__form" id="calcForm" novalidate>
+            <div class="field"><label for="cType" data-i18n="calc.type">Hujjat yoki xizmat turi</label><select id="cType"></select></div>
+            <div class="row">
+              <div class="field"><label for="cFrom" data-i18n="calc.from">Qaysi tildan</label><select id="cFrom"></select></div>
+              <div class="field"><label for="cTo" data-i18n="calc.to">Qaysi tilga</label><select id="cTo"></select></div>
+            </div>
+            <div class="row">
+              <div class="field"><label for="cPages" data-i18n="calc.pages">Sahifalar soni</label><input id="cPages" type="number" inputmode="numeric" min="1" max="999" step="1" value="1"></div>
+              <div class="field"><label for="cUrgency" data-i18n="calc.urgency">Shoshilinchlik</label><select id="cUrgency"></select></div>
+            </div>
+            <label class="check"><input id="cNotary" type="checkbox"><span data-i18n="calc.notary">Notarial tasdiqlash kerak</span></label>
+          </form>
+          <div class="calc__result">
+            <p class="calc__label" data-i18n="calc.estimate">Taxminiy narx</p>
+            <p class="calc__price" id="calcPrice" role="status" aria-live="polite"></p>
+            <p class="calc__note" data-i18n="calc.disclaimer">Yakuniy narx hujjat koʻrilgandan keyin menejer tomonidan tasdiqlanadi.</p>
+            <button class="btn btn--accent" type="button" id="calcCta" data-i18n="calc.cta">Soʻrov yuborish</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="bandTitle">
+      <div class="container band__inner">
+        <div>
+          <h2 id="bandTitle" data-i18n="band.title">Korporativ shartnoma, NDA va pul oʻtkazish — doimiy hamkorlik uchun</h2>
+          <p data-i18n="band.text">Doimiy buyurtmalar uchun shartlar bir marta kelishiladi.</p>
+        </div>
+        <a class="btn btn--accent" href="#order" data-i18n="business.cta">Hamkorlik boʻyicha soʻrov</a>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="process">
+      <div class="container">
+        <header class="head"><h2 data-i18n="process.title">Qanday ishlaymiz</h2><p data-i18n="process.sub">Hujjatni yuborishdan topshirishgacha toʻrt qadam.</p></header>
+        <ol class="flow" id="stepList"><li><b aria-hidden="true">1</b><h3>Hujjatni yuborasiz</h3></li><li><b aria-hidden="true">2</b><h3>Narx va muddat</h3></li><li><b aria-hidden="true">3</b><h3>Tarjima va tahrir</h3></li><li><b aria-hidden="true">4</b><h3>Topshirish</h3></li></ol>
+        <ol class="flowtext" id="stepText"><li>Telegram orqali fayl yoki rasmini yuboring, yoxud formani toʻldiring.</li><li>Hajmni baholaymiz, narx va muddatni siz bilan kelishib olamiz.</li><li>Tarjima qilamiz, tahrirlaymiz va kerak boʻlsa notarial tasdiqlaymiz.</li><li>Tayyor hujjatni ofisdan olib ketasiz yoki yetkazib berishni kelishamiz.</li></ol>
+      </div>
+    </section>
+
+    <section class="section" id="facts">
+      <div class="container">
+        <header class="head"><h2 data-i18n="facts.title">Raqamlar va faktlar</h2></header>
+        <ul class="facts" id="stats"><li class=""><strong>16</strong><span>ish tillari</span></li><li class=""><strong>6</strong><span>xizmat turi</span></li><li class="facts__wide"><strong>09:00–17:00</strong><span>Ish vaqti, Du–Ju</span></li></ul>
+      </div>
+    </section>
+
+    <section class="section section--join" id="languages">
+      <div class="container">
+        <header class="head"><h2 data-i18n="languages.title">Tillar</h2><p data-i18n="languages.sub">Kerakli til yoki juftlik roʻyxatda boʻlmasa, menejerdan soʻrang.</p></header>
+        <ul class="langs" id="langList"><li><b aria-hidden="true">uz</b><span>Oʻzbek</span></li><li><b aria-hidden="true">ru</b><span>Rus</span></li><li><b aria-hidden="true">en</b><span>Ingliz</span></li><li><b aria-hidden="true">de</b><span>Nemis</span></li><li><b aria-hidden="true">fr</b><span>Fransuz</span></li><li><b aria-hidden="true">es</b><span>Ispan</span></li><li><b aria-hidden="true">it</b><span>Italyan</span></li><li><b aria-hidden="true">tr</b><span>Turk</span></li><li><b aria-hidden="true">ar</b><span>Arab</span></li><li><b aria-hidden="true">zh</b><span>Xitoy</span></li><li><b aria-hidden="true">ko</b><span>Koreys</span></li><li><b aria-hidden="true">ja</b><span>Yapon</span></li><li><b aria-hidden="true">kk</b><span>Qozoq</span></li><li><b aria-hidden="true">ky</b><span>Qirgʻiz</span></li><li><b aria-hidden="true">tg</b><span>Tojik</span></li><li><b aria-hidden="true">fa</b><span>Fors</span></li></ul>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="business">
+      <div class="container">
+        <header class="head"><h2 data-i18n="business.title">Tashkilotlar uchun</h2><p data-i18n="business.sub">Kompaniyalar, yuridik firmalar, banklar va tadbir tashkilotchilari uchun hamkorlik.</p></header>
+        <ul class="perks" id="perkList"><li><h3>Korporativ shartnoma</h3><p>Doimiy buyurtmalar uchun shartlar bir marta kelishiladi.</p></li><li><h3>NDA va maxfiylik</h3><p>Kerak boʻlsa, maʼlumotlarni oshkor qilmaslik kelishuvi imzolanadi.</p></li><li><h3>Pul oʻtkazish</h3><p>Yuridik shaxslarga hisob-faktura taqdim etiladi, toʻlov bank orqali.</p></li><li><h3>Shaxsiy menejer</h3><p>Buyurtmalaringiz boʻyicha bitta masʼul xodim bilan ishlaysiz.</p></li></ul>
+        <a class="btn btn--outline" href="#order" data-i18n="business.cta">Hamkorlik boʻyicha soʻrov</a>
+      </div>
+    </section>
+
+    <section class="section" id="clients" hidden>
+      <div class="container">
+        <header class="head"><h2 data-i18n="clients.title">Mijozlarimiz</h2></header>
+        <ul class="clients" id="clientList"></ul>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="reviews" hidden>
+      <div class="container">
+        <header class="head"><h2 data-i18n="reviews.title">Tavsiyanomalar</h2></header>
+        <ul class="letters" id="quoteList"></ul>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container faq">
+        <header class="head"><h2 data-i18n="faq.title">Koʻp soʻraladigan savollar</h2></header>
+        <div id="faqList"><details><summary>Tarjima qancha vaqtda tayyor boʻladi?</summary><p>Hajm, til juftligi va mavzuga bogʻliq. Muddat ish boshlanishidan oldin kelishiladi; shoshilinch buyurtma imkoniyatini menejerdan soʻrang.</p></details><details><summary>Notarial tasdiqlash qachon kerak?</summary><p>Odatda hujjat davlat idorasi, konsullik, sud yoki oʻquv muassasasiga topshirilganda. Aniq talabni hujjatni qabul qiluvchi tashkilotdan bilib oling.</p></details><details><summary>Apostil nima?</summary><p>Bu rasmiy hujjat Gaaga konvensiyasiga aʼzo boshqa davlatda qabul qilinishi uchun qoʻyiladigan tasdiq. Aʼzo boʻlmagan davlatlar uchun konsullik legallashtiruvi talab qilinishi mumkin.</p></details><details><summary>Qaysi formatdagi fayllarni yuborish mumkin?</summary><p>Word, Excel, PowerPoint, PDF, shuningdek aniq suratga olingan yoki skanerlangan rasm. Boshqa format boʻlsa, menejerdan soʻrang.</p></details><details><summary>Notarial tarjima uchun hujjat asli kerakmi?</summary><p>Koʻpincha kerak boʻladi. Narx soʻrash uchun rasm yetarli, asl nusxa boʻyicha talabni menejer aytadi.</p></details><details><summary>Maʼlumotlarim maxfiy saqlanadimi?</summary><p>Hujjatlar faqat buyurtmani bajarish uchun ishlatiladi. Tashkilotlar bilan alohida NDA imzolash mumkin.</p></details><details><summary>Toʻlov qanday qilinadi?</summary><p>Toʻlov usuli va tartibi buyurtma tasdiqlanayotganda kelishiladi. Yuridik shaxslar pul oʻtkazish orqali toʻlashi mumkin.</p></details></div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="contact">
+      <div class="container">
+        <header class="head"><h2 data-i18n="contacts.title">Aloqa</h2><p data-i18n="contacts.sub">Qoʻngʻiroq qiling yoki ofisimizga keling.</p></header>
+        <div class="office">
+          <div>
+            <address class="contacts" id="contacts"><div><span>Manzil</span><div>Toshkent, Chilonzor tumani, Furqat koʻchasi, 11A</div></div><div><span>Ish vaqti</span><div>Du–Ju 09:00–17:00</div></div><div><span>Telefon</span><div><a href="tel:+998770002200">+998 77 000 22 00</a></div></div></address>
+            <div class="maplinks" id="mapLinks"><a href="https://www.google.com/maps/search/?api=1&amp;query=41.30813,69.24510" target="_blank" rel="noopener" class=""><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Google Maps</a><a href="https://yandex.uz/maps/?pt=69.24510,41.30813&amp;z=17&amp;l=map" target="_blank" rel="noopener" class=""><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Yandex Maps</a></div>
+          </div>
+          <div class="map" id="mapBox"><iframe id="map" loading="lazy" width="600" height="380" referrerpolicy="strict-origin-when-cross-origin" title="Xarita"></iframe></div>
         </div>
       </div>
     </section>
@@ -192,12 +240,23 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <a href="#top"><img src="assets/img/logo-light.svg" alt="Bold Steps" width="160" height="30"></a>
-      <p data-i18n="footer.tagline"></p>
-      <ul class="footer__contacts" id="footerContacts"></ul>
-      <p class="footer__copy">© <span id="year"></span> <span id="legalName">Bold Steps</span></p>
+      <div class="footer__brand">
+        <a class="footer__logo" href="#top"><img src="assets/img/logo-light.svg" alt="Bold Steps" width="161" height="30" loading="lazy"></a>
+        <p data-i18n="footer.tagline">Biznes va hujjatlar uchun tarjima. Toshkent.</p>
+      </div>
+      <div>
+        <p class="footer__title" data-i18n="footer.contacts">Bizning kontaktlar</p>
+        <ul class="footer__contacts" id="footerContacts"><li><a href="tel:+998770002200">+998 77 000 22 00</a></li></ul>
+      </div>
+      <div id="footerSocial" hidden>
+        <p class="footer__title" data-i18n="footer.social">Ijtimoiy tarmoqlar</p>
+        <ul class="social" id="socialList"></ul>
+      </div>
+      <p class="footer__copy">© <span id="year">2026</span> <span id="legalName">Bold Steps</span></p>
     </div>
   </footer>
+
+  <a class="totop" id="toTop" href="#top" data-i18n-label="a11y.top" aria-label="Yuqoriga" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/i18n.js"></script>
