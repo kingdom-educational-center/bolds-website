@@ -6,7 +6,7 @@ window.BOLDS_CONFIG = {
   // Arizalar yuboriladigan server manzili (POST JSON). null boʻlsa, foydalanuvchiga
   // Telegram / telefon orqali bogʻlanish taklif qilinadi.
   // DIQQAT: bu yerga hech qachon bot token yozmang — fayl hammaga ochiq.
-  LEAD_ENDPOINT: null,
+  LEAD_ENDPOINT: "/leads/bolds",
 
   contacts: {
     phone: "+998 77 000 22 00",
