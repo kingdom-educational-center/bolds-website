@@ -201,6 +201,8 @@
       if (telegramUrl()) a.href = telegramUrl();
     });
 
+    $("#fileNote strong").textContent = t(telegramUrl() ? "card.fileTitle" : "card.fileTitleUnavailable");
+
     const row = (label, ...value) => el("div", {}, el("span", {}, label), el("div", {}, ...value));
     $("#contacts").replaceChildren(...[
       local(c.address) ? row(t("contacts.address"), local(c.address)) : null,

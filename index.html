@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://yandex.uz; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-HBfrX4XIBVIwVqS+OrDo6Dy5DM2+tsqRNdYwcV3Jn5A='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://yandex.uz; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bold Steps — Toshkentda tarjima agentligi</title>
@@ -28,7 +28,17 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="assets/js/bootstrap.js"></script>
+  <script>
+// ru/en: keep the Uzbek fallback text from flashing before the strings are swapped
+    (function (d) {
+      var l = new URLSearchParams(location.search).get("lang");
+      if (!l) { try { l = localStorage.getItem("bolds.lang"); } catch (e) {} }
+      if (l === "ru" || l === "en") {
+        d.classList.add("i18n-pending");
+        setTimeout(function () { d.classList.remove("i18n-pending"); }, 3000);
+      }
+    })(document.documentElement);
+  </script>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/redesign.css">
   <script src="assets/js/config.js" defer></script>
@@ -80,63 +90,13 @@
             <a class="btn btn--outline" id="heroPhone" href="tel:+998770002200">+998 77 000 22 00</a>
           </div>
         </div>
-        <figure class="bold-visual"><img src="assets/img/corporate-translation.webp" srcset="assets/img/corporate-translation-640.webp 640w, assets/img/corporate-translation-960.webp 960w, assets/img/corporate-translation.webp 1200w" sizes="(max-width: 899px) 100vw, 50vw" width="1200" height="800" alt="" fetchpriority="high"></figure>
-      </div>
-    </section>
-
-    <section class="section" id="services">
-      <div class="container">
-        <header class="head"><h2 data-i18n="services.title">Xizmatlar</h2><p data-i18n="services.sub">Bitta hujjatdan tortib tashkilot uchun doimiy tarjimagacha.</p></header>
-        <ul class="table" id="serviceList"><li class="cat"><div class="cat__name"><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"></path></svg><h3>Hujjatlar</h3></div><ul class="cat__items"><li><a href="#order" data-service="written" aria-label="Hujjatlarning yozma tarjimasi — Buyurtma berish">Hujjatlarning yozma tarjimasi</a><p>Pasport va guvohnoma · Diplom va maʼlumotnoma · Xat va boshqa hujjatlar</p></li><li><a href="#order" data-service="notary" aria-label="Notarial tasdiqlangan tarjima — Buyurtma berish">Notarial tasdiqlangan tarjima</a><p>Rasmiy idoralarga topshiriladigan tarjima · Notarial tasdiqlashga tayyorlab beramiz</p></li><li><a href="#order" data-service="apostille" aria-label="Apostil va legallashtirish boʻyicha yordam — Buyurtma berish">Apostil va legallashtirish boʻyicha yordam</a><p>Hujjat chet elda qabul qilinishi uchun kerakli tartibni aniqlaymiz · Rasmiylashtirishda yordam beramiz</p></li></ul></li><li class="cat"><div class="cat__name"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"></path></svg><h3>Biznes va yuridik</h3></div><ul class="cat__items"><li><a href="#order" data-service="specialized" aria-label="Yuridik, moliyaviy va texnik tarjima — Buyurtma berish">Yuridik, moliyaviy va texnik tarjima</a><p>Shartnoma va ustav · Hisobot, yoʻriqnoma va texnik hujjatlar · Sohaga mos atamalar</p></li></ul></li><li class="cat"><div class="cat__name"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg><h3>Ogʻzaki</h3></div><ul class="cat__items"><li><a href="#order" data-service="interpreting" aria-label="Sinxron va ketma-ket tarjima — Buyurtma berish">Sinxron va ketma-ket tarjima</a><p>Muzokaralar va konferensiyalar · Taqdimotlar va tadbirlar uchun tarjimonlar</p></li></ul></li><li class="cat"><div class="cat__name"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4M3 9h18"></path></svg><h3>Raqamli</h3></div><ul class="cat__items"><li><a href="#order" data-service="localization" aria-label="Sayt va marketing materiallari lokalizatsiyasi — Buyurtma berish">Sayt va marketing materiallari lokalizatsiyasi</a><p>Sayt va ilova · Katalog va reklama matnlari · Auditoriyangiz tiliga moslashtirish</p></li></ul></li></ul>
-      </div>
-    </section>
-
-    <section class="section" id="price" hidden>
-      <div class="container">
-        <header class="head"><h2 data-i18n="calc.title">Narx hisoblash</h2><p data-i18n="calc.sub">Parametrlarni tanlang va soʻrov yuboring.</p></header>
-        <div class="calc">
-          <form class="calc__form" id="calcForm" novalidate>
-            <div class="field"><label for="cType" data-i18n="calc.type">Hujjat yoki xizmat turi</label><select id="cType"></select></div>
-            <div class="row">
-              <div class="field"><label for="cFrom" data-i18n="calc.from">Qaysi tildan</label><select id="cFrom"></select></div>
-              <div class="field"><label for="cTo" data-i18n="calc.to">Qaysi tilga</label><select id="cTo"></select></div>
-            </div>
-            <div class="row">
-              <div class="field"><label for="cPages" data-i18n="calc.pages">Sahifalar soni</label><input id="cPages" type="number" inputmode="numeric" min="1" max="999" step="1" value="1"></div>
-              <div class="field"><label for="cUrgency" data-i18n="calc.urgency">Shoshilinchlik</label><select id="cUrgency"></select></div>
-            </div>
-            <label class="check"><input id="cNotary" type="checkbox"><span data-i18n="calc.notary">Notarial tasdiqlash kerak</span></label>
-          </form>
-          <div class="calc__result">
-            <p class="calc__label" data-i18n="calc.estimate">Taxminiy narx</p>
-            <p class="calc__price" id="calcPrice" role="status" aria-live="polite"></p>
-            <p class="calc__note" data-i18n="calc.disclaimer">Yakuniy narx hujjat koʻrilgandan keyin menejer tomonidan tasdiqlanadi.</p>
-            <button class="btn btn--accent" type="button" id="calcCta" data-i18n="calc.cta">Soʻrov yuborish</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="band" aria-labelledby="bandTitle">
-      <div class="container band__inner">
-        <div>
-          <h2 id="bandTitle" data-i18n="band.title">Korporativ shartnoma, NDA va pul oʻtkazish — doimiy hamkorlik uchun</h2>
-          <p data-i18n="band.text">Doimiy buyurtmalar uchun shartlar bir marta kelishiladi.</p>
-        </div>
-        <a class="btn btn--accent" href="#order" data-i18n="business.cta">Hamkorlik boʻyicha soʻrov</a>
-      </div>
-    </section>
-
-    <section class="section quote-section">
-      <div class="container quote-layout">
-        <div class="quote-intro"><h2 data-i18n="business.title">Tashkilotlar uchun</h2><p data-i18n="business.sub">Kompaniyalar, yuridik firmalar, banklar va tadbir tashkilotchilari uchun hamkorlik.</p><p class="quote-intro__contact"><a href="tel:+998770002200">+998 77 000 22 00</a></p></div>
         <div class="quote" id="order">
           <h2 data-i18n="card.title">Narxini bilib oling</h2>
           <p class="quote__sub" data-i18n="form.sub">Maʼlumot qoldiring — narx va muddatni aniqlashtiramiz.</p>
           <form id="leadForm" method="post" novalidate>
             <div class="note">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4zM9 13l12-9"/></svg>
-              <p id="fileNote"><strong data-i18n="card.fileTitle">Faylni Telegram orqali yuboring</strong><span data-i18n="card.fileText">Forma fayl qabul qilmaydi.</span></p>
+              <p id="fileNote"><strong data-i18n="card.fileTitleUnavailable">Hujjatlar bo‘yicha telefon orqali bog‘laning</strong><span data-i18n="card.fileText">Forma fayl qabul qilmaydi.</span></p>
               <a class="note__btn" id="noteTelegram" target="_blank" rel="noopener noreferrer" hidden>Telegram</a>
             </div>
             <div class="field">
@@ -183,6 +143,51 @@
         </div>
       </div>
     </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <header class="head"><h2 data-i18n="services.title">Xizmatlar</h2><p data-i18n="services.sub">Bitta hujjatdan tortib tashkilot uchun doimiy tarjimagacha.</p></header>
+        <ul class="table" id="serviceList"><li class="cat"><div class="cat__name"><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"></path></svg><h3>Hujjatlar</h3></div><ul class="cat__items"><li><a href="#order" data-service="written" aria-label="Hujjatlarning yozma tarjimasi — Buyurtma berish">Hujjatlarning yozma tarjimasi</a><p>Pasport va guvohnoma · Diplom va maʼlumotnoma · Xat va boshqa hujjatlar</p></li><li><a href="#order" data-service="notary" aria-label="Notarial tasdiqlangan tarjima — Buyurtma berish">Notarial tasdiqlangan tarjima</a><p>Rasmiy idoralarga topshiriladigan tarjima · Notarial tasdiqlashga tayyorlab beramiz</p></li><li><a href="#order" data-service="apostille" aria-label="Apostil va legallashtirish boʻyicha yordam — Buyurtma berish">Apostil va legallashtirish boʻyicha yordam</a><p>Hujjat chet elda qabul qilinishi uchun kerakli tartibni aniqlaymiz · Rasmiylashtirishda yordam beramiz</p></li></ul></li><li class="cat"><div class="cat__name"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"></path></svg><h3>Biznes va yuridik</h3></div><ul class="cat__items"><li><a href="#order" data-service="specialized" aria-label="Yuridik, moliyaviy va texnik tarjima — Buyurtma berish">Yuridik, moliyaviy va texnik tarjima</a><p>Shartnoma va ustav · Hisobot, yoʻriqnoma va texnik hujjatlar · Sohaga mos atamalar</p></li></ul></li><li class="cat"><div class="cat__name"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg><h3>Ogʻzaki</h3></div><ul class="cat__items"><li><a href="#order" data-service="interpreting" aria-label="Sinxron va ketma-ket tarjima — Buyurtma berish">Sinxron va ketma-ket tarjima</a><p>Muzokaralar va konferensiyalar · Taqdimotlar va tadbirlar uchun tarjimonlar</p></li></ul></li><li class="cat"><div class="cat__name"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4M3 9h18"></path></svg><h3>Raqamli</h3></div><ul class="cat__items"><li><a href="#order" data-service="localization" aria-label="Sayt va marketing materiallari lokalizatsiyasi — Buyurtma berish">Sayt va marketing materiallari lokalizatsiyasi</a><p>Sayt va ilova · Katalog va reklama matnlari · Auditoriyangiz tiliga moslashtirish</p></li></ul></li></ul>
+      </div>
+    </section>
+
+    <section class="section" id="price" hidden>
+      <div class="container">
+        <header class="head"><h2 data-i18n="calc.title">Narx hisoblash</h2><p data-i18n="calc.sub">Parametrlarni tanlang va soʻrov yuboring.</p></header>
+        <div class="calc">
+          <form class="calc__form" id="calcForm" novalidate>
+            <div class="field"><label for="cType" data-i18n="calc.type">Hujjat yoki xizmat turi</label><select id="cType"></select></div>
+            <div class="row">
+              <div class="field"><label for="cFrom" data-i18n="calc.from">Qaysi tildan</label><select id="cFrom"></select></div>
+              <div class="field"><label for="cTo" data-i18n="calc.to">Qaysi tilga</label><select id="cTo"></select></div>
+            </div>
+            <div class="row">
+              <div class="field"><label for="cPages" data-i18n="calc.pages">Sahifalar soni</label><input id="cPages" type="number" inputmode="numeric" min="1" max="999" step="1" value="1"></div>
+              <div class="field"><label for="cUrgency" data-i18n="calc.urgency">Shoshilinchlik</label><select id="cUrgency"></select></div>
+            </div>
+            <label class="check"><input id="cNotary" type="checkbox"><span data-i18n="calc.notary">Notarial tasdiqlash kerak</span></label>
+          </form>
+          <div class="calc__result">
+            <p class="calc__label" data-i18n="calc.estimate">Taxminiy narx</p>
+            <p class="calc__price" id="calcPrice" role="status" aria-live="polite"></p>
+            <p class="calc__note" data-i18n="calc.disclaimer">Yakuniy narx hujjat koʻrilgandan keyin menejer tomonidan tasdiqlanadi.</p>
+            <button class="btn btn--accent" type="button" id="calcCta" data-i18n="calc.cta">Soʻrov yuborish</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="bandTitle">
+      <div class="container band__inner">
+        <div>
+          <h2 id="bandTitle" data-i18n="band.title">Korporativ shartnoma, NDA va pul oʻtkazish — doimiy hamkorlik uchun</h2>
+          <p data-i18n="band.text">Doimiy buyurtmalar uchun shartlar bir marta kelishiladi.</p>
+        </div>
+        <a class="btn btn--accent" href="#order" data-i18n="business.cta">Hamkorlik boʻyicha soʻrov</a>
+      </div>
+    </section>
+
+
     <section class="section section--tint" id="process">
       <div class="container">
         <header class="head"><h2 data-i18n="process.title">Qanday ishlaymiz</h2><p data-i18n="process.sub">Hujjatni yuborishdan topshirishgacha toʻrt qadam.</p></header>
