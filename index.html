@@ -41,6 +41,7 @@
   </script>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/redesign.css">
+  <link rel="stylesheet" href="assets/css/enrich.css">
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/i18n.js" defer></script>
   <script src="assets/js/main.js" defer></script>
@@ -213,7 +214,10 @@
     <section class="section section--tint" id="business">
       <div class="container">
         <header class="head"><h2 data-i18n="business.title">Tashkilotlar uchun</h2><p data-i18n="business.sub">Kompaniyalar, yuridik firmalar, banklar va tadbir tashkilotchilari uchun hamkorlik.</p></header>
+        <div class="biz">
+        <figure class="biz__media"><img src="assets/img/corporate-translation-960.webp" srcset="assets/img/corporate-translation-640.webp 640w, assets/img/corporate-translation-960.webp 960w, assets/img/corporate-translation.webp 1440w" sizes="(min-width: 960px) 520px, 100vw" width="960" height="640" alt="" loading="lazy" decoding="async"></figure>
         <ul class="perks" id="perkList"><li><h3>Korporativ shartnoma</h3><p>Doimiy buyurtmalar uchun shartlar bir marta kelishiladi.</p></li><li><h3>NDA va maxfiylik</h3><p>Kerak boʻlsa, maʼlumotlarni oshkor qilmaslik kelishuvi imzolanadi.</p></li><li><h3>Pul oʻtkazish</h3><p>Yuridik shaxslarga hisob-faktura taqdim etiladi, toʻlov bank orqali.</p></li><li><h3>Shaxsiy menejer</h3><p>Buyurtmalaringiz boʻyicha bitta masʼul xodim bilan ishlaysiz.</p></li></ul>
+        </div>
         <a class="btn btn--outline" href="#order" data-i18n="business.cta">Hamkorlik boʻyicha soʻrov</a>
       </div>
     </section>
@@ -251,6 +255,20 @@
         </div>
       </div>
     </section>
+    <section class="closing" aria-labelledby="closingTitle">
+      <div class="container">
+        <div class="closing__box">
+          <div>
+            <h2 id="closingTitle" data-i18n="closing.title">Hujjatingiz narxini bugun bilib oling</h2>
+            <p data-i18n="closing.text">Maʼlumot qoldiring yoki qoʻngʻiroq qiling — narx va muddatni oldindan kelishamiz.</p>
+          </div>
+          <div class="closing__actions">
+            <a class="btn btn--accent" href="#order" data-i18n="form.submit">Soʻrov yuborish</a>
+            <a class="btn btn--light" id="closingPhone" href="tel:+998770002200">+998 77 000 22 00</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -259,6 +277,16 @@
         <a class="footer__logo" href="#top"><img src="assets/img/logo-light.png" srcset="assets/img/logo-light.png 1x, assets/img/logo-light@1.25x.png 1.25x, assets/img/logo-light@1.5x.png 1.5x, assets/img/logo-light@2x.png 2x, assets/img/logo-light@2.5x.png 2.5x, assets/img/logo-light@3x.png 3x" width="161" height="30" alt="Bold Steps" loading="lazy"></a>
         <p data-i18n="footer.tagline">Biznes va hujjatlar uchun tarjima. Toshkent.</p>
       </div>
+      <nav data-i18n-label="footer.pages" aria-label="Boʻlimlar">
+        <p class="footer__title" data-i18n="footer.pages">Boʻlimlar</p>
+        <ul class="footer__nav">
+          <li><a href="#services" data-i18n="nav.services">Xizmatlar</a></li>
+          <li><a href="#process" data-i18n="nav.process">Jarayon</a></li>
+          <li><a href="#business" data-i18n="nav.business">Biznesga</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">Savollar</a></li>
+          <li><a href="#contact" data-i18n="nav.contacts">Aloqa</a></li>
+        </ul>
+      </nav>
       <div>
         <p class="footer__title" data-i18n="footer.contacts">Bizning kontaktlar</p>
         <ul class="footer__contacts" id="footerContacts"><li><a href="tel:+998770002200">+998 77 000 22 00</a></li></ul>
