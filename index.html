@@ -2,6 +2,8 @@
 <html lang="uz">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://yandex.uz; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bold Steps — Toshkentda tarjima agentligi</title>
   <meta name="description" content="Hujjatlar va biznes uchun yozma va ogʻzaki tarjima, notarial tasdiqlash va apostil boʻyicha yordam. Toshkent.">
@@ -10,7 +12,12 @@
   <meta property="og:title" content="Bold Steps — Toshkentda tarjima agentligi">
   <meta property="og:description" content="Hujjatlar va biznes uchun yozma va ogʻzaki tarjima, notarial tasdiqlash va apostil boʻyicha yordam. Toshkent.">
   <meta property="og:locale" content="uz_UZ">
-  <!-- TODO: domen aniqlangach og:url, og:image va canonical qoʻshing -->
+  <link rel="canonical" href="https://kingdom-educational-center.github.io/bolds-website/">
+  <meta property="og:url" content="https://kingdom-educational-center.github.io/bolds-website/">
+  <link rel="alternate" hreflang="uz" href="https://kingdom-educational-center.github.io/bolds-website/?lang=uz">
+  <link rel="alternate" hreflang="ru" href="https://kingdom-educational-center.github.io/bolds-website/?lang=ru">
+  <link rel="alternate" hreflang="en" href="https://kingdom-educational-center.github.io/bolds-website/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://kingdom-educational-center.github.io/bolds-website/">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -21,18 +28,13 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <script>
-    // ru/en: keep the Uzbek fallback text from flashing before the strings are swapped
-    (function (d) {
-      var l = new URLSearchParams(location.search).get("lang");
-      if (!l) { try { l = localStorage.getItem("bolds.lang"); } catch (e) {} }
-      if (l === "ru" || l === "en") {
-        d.classList.add("i18n-pending");
-        setTimeout(function () { d.classList.remove("i18n-pending"); }, 3000);
-      }
-    })(document.documentElement);
-  </script>
+  <script src="assets/js/bootstrap.js"></script>
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/redesign.css">
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Asosiy qismga oʻtish</a>
@@ -73,62 +75,12 @@
           <h1 data-i18n="hero.title">Biznes va hujjatlar uchun aniq tarjima</h1>
           <p class="hero__sub" data-i18n="hero.sub">Yozma va ogʻzaki tarjima · Toshkent</p>
           <ul class="dashes" id="heroPoints"><li>Narx va muddat oldindan kelishiladi</li><li>Kerak boʻlsa, notarial tasdiqlaymiz</li><li>Tashkilotlar bilan NDA imzolash mumkin</li></ul>
-          <div class="actions">
-            <a class="btn btn--outline" id="heroTelegram" target="_blank" rel="noopener" data-i18n="hero.ctaTelegram" hidden>Telegramda yozish</a>
+          <div class="actions"><a class="btn btn--accent" href="#order" data-i18n="form.submit">Soʻrov yuborish</a>
+            <a class="btn btn--outline" id="heroTelegram" target="_blank" rel="noopener noreferrer" data-i18n="hero.ctaTelegram" hidden>Telegramda yozish</a>
             <a class="btn btn--outline" id="heroPhone" href="tel:+998770002200">+998 77 000 22 00</a>
           </div>
         </div>
-        <div class="quote" id="order">
-          <h2 data-i18n="card.title">Narxini bilib oling</h2>
-          <p class="quote__sub" data-i18n="form.sub">Maʼlumot qoldiring — narx va muddatni aniqlashtiramiz.</p>
-          <form id="leadForm" novalidate>
-            <div class="note">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4zM9 13l12-9"/></svg>
-              <p id="fileNote"><strong data-i18n="card.fileTitle">Faylni Telegram orqali yuboring</strong><span data-i18n="card.fileText">Forma fayl qabul qilmaydi.</span></p>
-              <a class="note__btn" id="noteTelegram" target="_blank" rel="noopener" hidden>Telegram</a>
-            </div>
-            <div class="field">
-              <label for="fService" data-i18n="form.service">Xizmat</label>
-              <select id="fService" name="service" required aria-describedby="eService"></select>
-              <p class="error" id="eService" data-error="service"></p>
-            </div>
-            <div class="row row--pair">
-              <div class="field"><label for="fFrom" data-i18n="calc.from">Qaysi tildan</label><select id="fFrom" name="from"></select></div>
-              <div class="field"><label for="fTo" data-i18n="calc.to">Qaysi tilga</label><select id="fTo" name="to"></select></div>
-            </div>
-            <fieldset class="reply">
-              <legend data-i18n="card.reply">Javobni qayerga beraylik</legend>
-              <div class="reply__options">
-                <label><input type="radio" name="reply" value="Telegram" checked><span>Telegram</span></label>
-                <label><input type="radio" name="reply" value="Call"><span data-i18n="card.replyCall">Qoʻngʻiroq</span></label>
-              </div>
-            </fieldset>
-            <div class="row">
-              <div class="field">
-                <label for="fPhone" data-i18n="form.phone">Telefon raqamingiz</label>
-                <div class="phone"><span aria-hidden="true">+998</span>
-                  <input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="90 123 45 67" required aria-describedby="ePhone">
-                </div>
-                <p class="error" id="ePhone" data-error="phone"></p>
-              </div>
-              <div class="field">
-                <label for="fName" data-i18n="form.name">Ismingiz</label>
-                <input id="fName" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="eName">
-                <p class="error" id="eName" data-error="name"></p>
-              </div>
-            </div>
-            <div class="field">
-              <label for="fComment" data-i18n="form.comment">Izoh (ixtiyoriy)</label>
-              <textarea id="fComment" name="comment" rows="2" maxlength="600" aria-describedby="fileNote"></textarea>
-            </div>
-            <div class="hp" aria-hidden="true">
-              <label for="fWebsite">Website</label>
-              <input id="fWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-            <button class="btn btn--accent btn--block" type="submit" id="submitBtn" data-i18n="form.submit">Soʻrov yuborish</button>
-          </form>
-          <div id="formResult" class="result" role="status" aria-live="polite" tabindex="-1" hidden></div>
-        </div>
+        <figure class="bold-visual"><img src="assets/img/corporate-translation.webp" srcset="assets/img/corporate-translation-640.webp 640w, assets/img/corporate-translation-960.webp 960w, assets/img/corporate-translation.webp 1200w" sizes="(max-width: 899px) 100vw, 50vw" width="1200" height="800" alt="" fetchpriority="high"></figure>
       </div>
     </section>
 
@@ -175,6 +127,62 @@
       </div>
     </section>
 
+    <section class="section quote-section">
+      <div class="container quote-layout">
+        <div class="quote-intro"><h2 data-i18n="business.title">Tashkilotlar uchun</h2><p data-i18n="business.sub">Kompaniyalar, yuridik firmalar, banklar va tadbir tashkilotchilari uchun hamkorlik.</p><p class="quote-intro__contact"><a href="tel:+998770002200">+998 77 000 22 00</a></p></div>
+        <div class="quote" id="order">
+          <h2 data-i18n="card.title">Narxini bilib oling</h2>
+          <p class="quote__sub" data-i18n="form.sub">Maʼlumot qoldiring — narx va muddatni aniqlashtiramiz.</p>
+          <form id="leadForm" method="post" novalidate>
+            <div class="note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4zM9 13l12-9"/></svg>
+              <p id="fileNote"><strong data-i18n="card.fileTitle">Faylni Telegram orqali yuboring</strong><span data-i18n="card.fileText">Forma fayl qabul qilmaydi.</span></p>
+              <a class="note__btn" id="noteTelegram" target="_blank" rel="noopener noreferrer" hidden>Telegram</a>
+            </div>
+            <div class="field">
+              <label for="fService" data-i18n="form.service">Xizmat</label>
+              <select id="fService" name="service" required aria-describedby="eService"></select>
+              <p class="error" id="eService" data-error="service"></p>
+            </div>
+            <div class="row row--pair">
+              <div class="field"><label for="fFrom" data-i18n="calc.from">Qaysi tildan</label><select id="fFrom" name="from"></select></div>
+              <div class="field"><label for="fTo" data-i18n="calc.to">Qaysi tilga</label><select id="fTo" name="to"></select></div>
+            </div>
+            <fieldset class="reply">
+              <legend data-i18n="card.reply">Javobni qayerga beraylik</legend>
+              <div class="reply__options">
+                <label><input type="radio" name="reply" value="Telegram" checked><span>Telegram</span></label>
+                <label><input type="radio" name="reply" value="Call"><span data-i18n="card.replyCall">Qoʻngʻiroq</span></label>
+              </div>
+            </fieldset>
+            <div class="row">
+              <div class="field">
+                <label for="fPhone" data-i18n="form.phone">Telefon raqamingiz</label>
+                <div class="phone"><span aria-hidden="true">+998</span>
+                  <input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="90 123 45 67" required aria-describedby="ePhone">
+                </div>
+                <p class="error" id="ePhone" data-error="phone"></p>
+              </div>
+              <div class="field">
+                <label for="fName" data-i18n="form.name">Ismingiz</label>
+                <input id="fName" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="eName">
+                <p class="error" id="eName" data-error="name"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fComment" data-i18n="form.comment">Izoh (ixtiyoriy)</label>
+              <textarea id="fComment" name="comment" rows="2" maxlength="600" aria-describedby="fileNote"></textarea>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="fWebsite">Website</label>
+              <input id="fWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <button class="btn btn--accent btn--block" type="submit" id="submitBtn" disabled data-i18n="form.submit">Soʻrov yuborish</button>
+          </form>
+          <div id="formResult" class="result" role="status" aria-live="polite" tabindex="-1" hidden></div>
+        </div>
+      </div>
+    </section>
     <section class="section section--tint" id="process">
       <div class="container">
         <header class="head"><h2 data-i18n="process.title">Qanday ishlaymiz</h2><p data-i18n="process.sub">Hujjatni yuborishdan topshirishgacha toʻrt qadam.</p></header>
@@ -232,7 +240,7 @@
         <div class="office">
           <div>
             <address class="contacts" id="contacts"><div><span>Manzil</span><div>Toshkent, Chilonzor tumani, Furqat koʻchasi, 11A</div></div><div><span>Ish vaqti</span><div>Du–Ju 09:00–17:00</div></div><div><span>Telefon</span><div><a href="tel:+998770002200">+998 77 000 22 00</a></div></div></address>
-            <div class="maplinks" id="mapLinks"><a href="https://www.google.com/maps/search/?api=1&amp;query=41.30813,69.24510" target="_blank" rel="noopener" class=""><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Google Maps</a><a href="https://yandex.uz/maps/?pt=69.24510,41.30813&amp;z=17&amp;l=map" target="_blank" rel="noopener" class=""><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Yandex Maps</a></div>
+            <div class="maplinks" id="mapLinks"><a href="https://www.google.com/maps/search/?api=1&amp;query=41.30813,69.24510" target="_blank" rel="noopener noreferrer" class=""><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Google Maps</a><a href="https://yandex.uz/maps/?pt=69.24510,41.30813&amp;z=17&amp;l=map" target="_blank" rel="noopener noreferrer" class=""><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Yandex Maps</a></div>
           </div>
           <div class="map" id="mapBox"><iframe id="map" loading="lazy" width="600" height="380" referrerpolicy="strict-origin-when-cross-origin" title="Xarita"></iframe></div>
         </div>
@@ -260,8 +268,5 @@
 
   <a class="totop" id="toTop" href="#top" data-i18n-label="a11y.top" aria-label="Yuqoriga" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/i18n.js"></script>
-  <script src="assets/js/main.js"></script>
 </body>
 </html>

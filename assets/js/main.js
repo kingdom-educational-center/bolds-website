@@ -41,7 +41,7 @@
   // plain string or { uz, ru, en }
   const local = (value) => (value && typeof value === "object" ? value[lang] || "" : value || "");
   const telHref = (phone) => "tel:" + phone.replace(/[^\d+]/g, "");
-  const external = (href, text, cls) => el("a", { href, target: "_blank", rel: "noopener", class: cls || "" }, text);
+  const external = (href, text, cls) => el("a", { href, target: "_blank", rel: "noopener noreferrer", class: cls || "" }, text);
   const handle = (url) => "@" + url.split("/").filter(Boolean).pop();
   const language = (code) => config.languages.find((l) => l.code === code);
   const telegramUrl = () => config.contacts.telegramBot || config.contacts.telegram;
@@ -252,6 +252,9 @@
     $('meta[property="og:title"]').content = meta.title;
     $('meta[property="og:description"]').content = meta.description;
     $('meta[property="og:locale"]').content = meta.ogLocale;
+    const canonicalUrl = "https://kingdom-educational-center.github.io/bolds-website/" + (lang === "uz" ? "" : "?lang=" + lang);
+    $('link[rel="canonical"]').href = canonicalUrl;
+    $('meta[property="og:url"]').content = canonicalUrl;
     renderJsonLd(meta.description);
   }
 
@@ -331,20 +334,32 @@
 
   /* ---------- page ---------- */
 
-  function render() {
+  function render(initial = false) {
     renderMeta();
-    $$("[data-i18n]").forEach((node) => { node.textContent = t(node.dataset.i18n); });
+    $$("[data-i18n]").forEach((node) => { const value = t(node.dataset.i18n); if (node.textContent !== value) node.textContent = value; });
     $$("[data-i18n-label]").forEach((node) => node.setAttribute("aria-label", t(node.dataset.i18nLabel)));
     $$(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-    renderLists();
-    renderSelects();
-    renderContacts();
-    renderMap();
-    $("#price").hidden = $("#navPrice").hidden = !config.pricing.enabled;
-    renderPrice();
-    Object.keys(errors).forEach(showError);
-    if (sending) $("#submitBtn").textContent = t("form.sending");
-    renderResult();
+    const tasks = [
+      () => { renderLists(); },
+      () => { renderSelects(); },
+      () => { renderContacts(); },
+      () => { renderMap(); },
+      () => { $("#price").hidden = $("#navPrice").hidden = !config.pricing.enabled; },
+      () => { renderPrice(); }
+    ];
+    const finish = () => {
+      Object.keys(errors).forEach(showError);
+      if (sending) $("#submitBtn").textContent = t("form.sending");
+      renderResult();
+    };
+    if (!initial) { tasks.forEach(task => task()); finish(); return; }
+    return (async () => {
+      for (const task of tasks) {
+        await (globalThis.scheduler?.yield ? scheduler.yield() : new Promise(resolve => setTimeout(resolve, 0)));
+        task();
+      }
+      finish();
+    })();
   }
 
   function setLang(next) {
@@ -438,9 +453,9 @@
 
   function validate() {
     const valid = {
-      name: fields.name.value.trim().length >= 2,
+      name: fields.name.value.trim().length >= 2 && fields.name.value.trim().length <= 80,
       phone: phoneDigits(fields.phone.value).length === 9,
-      service: fields.service.value !== "",
+      service: config.services.includes(fields.service.value),
     };
     Object.entries(valid).forEach(([name, ok]) => setError(name, ok ? null : ERROR_KEYS[name]));
     const firstBad = Object.keys(valid).find((name) => !valid[name]);
@@ -519,6 +534,32 @@
 
   const replyName = () => ($('input[name="reply"]:checked').value === "Call" ? t("card.replyCall") : "Telegram");
 
+  // Public lead forms only. Static GitHub Pages cannot receive POST requests.
+  // Reject untrusted targets and redirects, never treat an HTML SPA fallback as success.
+  function leadEndpoint() {
+    if (!config.LEAD_ENDPOINT || location.hostname.endsWith(".github.io")) return null;
+    try {
+      const url = new URL(config.LEAD_ENDPOINT, location.href);
+      if (url.origin !== location.origin || url.username || url.password || url.search || url.hash) return null;
+      if (url.protocol !== "https:" && !(url.protocol === "http:" && ["localhost", "127.0.0.1"].includes(url.hostname))) return null;
+      return url.pathname;
+    } catch { return null; }
+  }
+
+  async function acceptedLead(response) {
+    if (!response.ok || response.redirected) return false;
+    if (response.status === 204) return true;
+    const type = response.headers?.get("content-type") || "";
+    if (type.includes("text/html")) return false;
+    if (type.includes("json")) {
+      try {
+        const data = await response.json();
+        if (data && (data.ok === false || data.success === false || data.error)) return false;
+      } catch { return false; }
+    }
+    return true;
+  }
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (sending || !validate()) return;
@@ -530,14 +571,15 @@
       name: fields.name.value.trim(),
       phone: "+998" + phoneDigits(fields.phone.value),
       service: fields.service.value,
-      from: $("#fFrom").value,
-      to: $("#fTo").value,
+      from: language($("#fFrom").value) ? $("#fFrom").value : "",
+      to: language($("#fTo").value) ? $("#fTo").value : "",
       comment: [t("card.reply") + ": " + replyName(), $("#fComment").value.trim()].filter(Boolean).join("\n"),
       lang,
       source: "website",
     };
 
-    if (!config.LEAD_ENDPOINT) { finish("manual", data); return; }
+    const endpoint = leadEndpoint();
+    if (!endpoint) { finish("manual", data); return; }
 
     const button = $("#submitBtn");
     sending = true;
@@ -551,13 +593,17 @@
     const timer = setTimeout(() => controller.abort(), 15000);
     let ok = false;
     try {
-      const response = await fetch(config.LEAD_ENDPOINT, {
+      const response = await fetch(endpoint, {
+        redirect: "error",
+        credentials: "omit",
+        cache: "no-store",
+        referrerPolicy: "no-referrer",
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
         signal: controller.signal,
       });
-      ok = response.ok;
+      ok = await acceptedLead(response);
     } catch (e) {
       ok = false;
     }
@@ -594,6 +640,8 @@
   toggleTop();
 
   $("#year").textContent = new Date().getFullYear();
-  render();
-  document.documentElement.classList.remove("i18n-pending");
+  render(true).then(() => {
+    document.documentElement.classList.remove("i18n-pending");
+    $("#submitBtn").disabled = false;
+  });
 })();
