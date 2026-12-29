@@ -126,6 +126,7 @@ window.BOLDS_I18N = {
     },
     contacts: { title: "Aloqa", sub: "Qoʻngʻiroq qiling yoki ofisimizga keling.", phone: "Telefon", bot: "Telegram-bot", address: "Manzil", hours: "Ish vaqti", map: "Xarita", openMap: "Xaritada ochish" },
     footer: { contacts: "Bizning kontaktlar", social: "Ijtimoiy tarmoqlar", tagline: "Biznes va hujjatlar uchun tarjima. Toshkent.", pages: "Boʻlimlar" },
+    bizPanel: { title: "Kim bilan ishlaymiz", who: ["Kompaniyalar", "Yuridik firmalar", "Banklar", "Tadbir tashkilotchilari"] },
     closing: { title: "Hujjatingiz narxini bugun bilib oling", text: "Maʼlumot qoldiring yoki qoʻngʻiroq qiling — narx va muddatni oldindan kelishamiz." },
   },
 
@@ -255,6 +256,7 @@ window.BOLDS_I18N = {
     },
     contacts: { title: "Контакты", sub: "Позвоните или приходите в наш офис.", phone: "Телефон", bot: "Telegram-бот", address: "Адрес", hours: "Часы работы", map: "Карта", openMap: "Открыть на карте" },
     footer: { contacts: "Наши контакты", social: "Соцсети", tagline: "Переводы для бизнеса и документов. Ташкент.", pages: "Разделы" },
+    bizPanel: { title: "С кем мы работаем", who: ["Компании", "Юридические фирмы", "Банки", "Организаторы мероприятий"] },
     closing: { title: "Узнайте стоимость перевода уже сегодня", text: "Оставьте данные или позвоните — стоимость и сроки согласуем заранее." },
   },
 
@@ -384,6 +386,7 @@ window.BOLDS_I18N = {
     },
     contacts: { title: "Contacts", sub: "Call us or visit our office.", phone: "Phone", bot: "Telegram bot", address: "Address", hours: "Opening hours", map: "Map", openMap: "Open map" },
     footer: { contacts: "Our contacts", social: "Social media", tagline: "Translation for business and documents. Tashkent.", pages: "Sections" },
+    bizPanel: { title: "Who we work with", who: ["Companies", "Law firms", "Banks", "Event organisers"] },
     closing: { title: "Get your translation quote today", text: "Leave your details or call us — we agree price and deadline in advance." },
   },
 };

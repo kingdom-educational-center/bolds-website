@@ -188,7 +188,7 @@
   // missing values are simply not rendered
   function renderContacts() {
     const c = config.contacts;
-    ["#headerPhone", "#menuPhone", "#heroPhone", "#closingPhone"].forEach((id) => {
+    ["#headerPhone", "#menuPhone", "#heroPhone", "#closingPhone", "#bizPhone"].forEach((id) => {
       const a = $(id);
       a.hidden = !c.phone;
       if (c.phone) { a.href = telHref(c.phone); a.textContent = c.phone; }
