@@ -21,7 +21,7 @@ window.BOLDS_CONFIG = {
     legalName: "",    // TODO: yuridik nom (MChJ ...)
   },
 
-  // Hero ostidagi kartalar. Tillar soni, xizmatlar soni va ish vaqti avtomatik chiqadi.
+  // Hero ostidagi ishonch qatori. Tillar soni, xizmatlar soni, notarial tasdiq, NDA va ish vaqti avtomatik chiqadi.
   // Bu yerga qoʻshimcha, faqat haqiqiy raqamlar yoziladi.
   // Namuna: { value: "10", label: { uz: "yil tajriba", ru: "лет опыта", en: "years of experience" } }
   stats: [],
@@ -57,6 +57,19 @@ window.BOLDS_CONFIG = {
 
   // Xizmatlar (matnlar i18n.js ichida, id boʻyicha).
   services: ["written", "notary", "apostille", "specialized", "interpreting", "localization"],
+
+  // "Narxlar" jadvali. price: null — "Narxini soʻrash" tugmasi; raqam (soʻmda) — "… soʻmdan" koʻrsatiladi.
+  // service — tugma bosilganda formada tanlanadigan xizmat. Hujjat nomlari: i18n.js, priceList.items.
+  // TODO: haqiqiy narxlarni egasi tasdiqlagandan keyin yozing.
+  priceList: [
+    { id: "passport",    service: "written", price: null },
+    { id: "diploma",     service: "written", price: null },
+    { id: "civil",       service: "written", price: null },
+    { id: "poa",         service: "notary",  price: null },
+    { id: "certificate", service: "written", price: null },
+    { id: "contract",    service: "specialized", price: null },
+    { id: "financial",   service: "specialized", price: null },
+  ],
 
   // Kalkulyator. enabled: false boʻlsa, narx oʻrniga "soʻrov boʻyicha" chiqadi.
   pricing: {

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-HBfrX4XIBVIwVqS+OrDo6Dy5DM2+tsqRNdYwcV3Jn5A='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://yandex.uz; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Bold Steps — Toshkentda tarjima agentligi</title>
   <meta name="description" content="Hujjatlar va biznes uchun yozma va ogʻzaki tarjima, notarial tasdiqlash va apostil boʻyicha yordam. Toshkent.">
   <meta property="og:type" content="website">
@@ -39,41 +39,46 @@
       }
     })(document.documentElement);
   </script>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/redesign.css">
-  <link rel="stylesheet" href="assets/css/enrich.css">
-  <script src="assets/js/config.js" defer></script>
-  <script src="assets/js/i18n.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
-
+  <link rel="stylesheet" href="assets/css/style.css?v=5c">
+  <script src="assets/js/config.js?v=5c" defer></script>
+  <script src="assets/js/i18n.js?v=5c" defer></script>
+  <script src="assets/js/main.js?v=5c" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Asosiy qismga oʻtish</a>
 
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <a class="topbar__phone" id="topPhone" href="tel:+998770002200">+998 77 000 22 00</a>
+      <span class="topbar__hours" id="topHours">Du–Ju 09:00–17:00</span>
+      <a class="topbar__address" id="topAddress" href="#contact">Toshkent, Chilonzor tumani, Furqat koʻchasi, 11A</a>
+      <a class="topbar__telegram" id="topTelegram" target="_blank" rel="noopener noreferrer" hidden>Telegram</a>
+      <div class="lang" role="group" data-i18n-label="a11y.language" aria-label="Sayt tili">
+        <button type="button" data-lang="uz" lang="uz">UZ</button>
+        <button type="button" data-lang="ru" lang="ru">RU</button>
+        <button type="button" data-lang="en" lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+
   <header class="header">
     <div class="container header__inner">
       <a class="brand" href="#top"><img src="assets/img/logo.png" srcset="assets/img/logo.png 1x, assets/img/logo@1.25x.png 1.25x, assets/img/logo@1.5x.png 1.5x, assets/img/logo@2x.png 2x, assets/img/logo@2.5x.png 2.5x, assets/img/logo@3x.png 3x" width="129" height="24" alt="Bold Steps"></a>
-      <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false" data-i18n-label="a11y.menu" aria-label="Menyu"><span></span><span></span></button>
       <nav class="nav" id="nav" data-i18n-label="a11y.mainNav" aria-label="Asosiy menyu">
         <div class="nav__links">
           <a href="#services" data-i18n="nav.services">Xizmatlar</a>
-          <a href="#price" id="navPrice" data-i18n="nav.price" hidden>Narx</a>
+          <a href="#prices" data-i18n="nav.prices">Narxlar</a>
+          <a href="#guide" data-i18n="nav.guide">Tasdiqlash</a>
+          <a href="#price" id="navPrice" data-i18n="nav.price" hidden>Kalkulyator</a>
           <a href="#process" data-i18n="nav.process">Jarayon</a>
-          <a href="#business" data-i18n="nav.business">Biznesga</a>
+          <a href="#audience" data-i18n="nav.business">Kim uchun</a>
           <a href="#faq" data-i18n="nav.faq">Savollar</a>
           <a href="#contact" data-i18n="nav.contacts">Aloqa</a>
         </div>
-        <div class="lang" role="group" data-i18n-label="a11y.language" aria-label="Sayt tili">
-          <button type="button" data-lang="uz" lang="uz">UZ</button>
-          <button type="button" data-lang="ru" lang="ru">RU</button>
-          <button type="button" data-lang="en" lang="en">EN</button>
-        </div>
         <a class="nav__phone" id="menuPhone" href="tel:+998770002200">+998 77 000 22 00</a>
       </nav>
-      <p class="header__contact">
-        <a id="headerPhone" href="tel:+998770002200">+998 77 000 22 00</a>
-        <span id="headerHours">Du–Ju 09:00–17:00</span>
-      </p>
+      <a class="btn btn--accent header__cta" href="#order" data-i18n="cta.quote">Narxini bilish</a>
+      <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false" data-i18n-label="a11y.menu" aria-label="Menyu"><span></span><span></span></button>
     </div>
   </header>
 
@@ -83,23 +88,25 @@
     <section class="hero" id="top">
       <div class="container hero__inner">
         <div class="hero__copy">
-          <p class="hero__badge"><span class="hero__dot" aria-hidden="true"></span><span data-i18n="hero.sub">Yozma va ogʻzaki tarjima · Toshkent</span></p>
-          <h1><span data-i18n="hero.titleA">Biznes va hujjatlar uchun</span> <em data-i18n="hero.titleB">aniq tarjima</em></h1>
-          <ul class="dashes" id="heroPoints"><li>Narx va muddat oldindan kelishiladi</li><li>Kerak boʻlsa, notarial tasdiqlaymiz</li><li>Tashkilotlar bilan NDA imzolash mumkin</li></ul>
-          <div class="actions"><a class="btn btn--accent" href="#order" data-i18n="form.submit">Soʻrov yuborish</a>
-            <a class="btn btn--outline" id="heroTelegram" target="_blank" rel="noopener noreferrer" data-i18n="hero.ctaTelegram" hidden>Telegramda yozish</a>
+          <h1 data-i18n="hero.title">Tarjima, notarial tasdiq va apostil — bir joyda</h1>
+          <p class="hero__lead" data-i18n="hero.lead">Toshkentda shaxsiy va tashkilot hujjatlari uchun yozma va ogʻzaki tarjima.</p>
+          <ul class="ticks">
+              <li data-i18n="hero.points.0">Narx va muddat ish boshlanishidan oldin kelishiladi</li>
+              <li data-i18n="hero.points.1">Hujjat qayerga topshirilishiga qarab tasdiqlash tartibini aniqlaymiz</li>
+              <li data-i18n="hero.points.2">Javobni Telegram yoki qoʻngʻiroq orqali olasiz</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn--accent" href="#order" data-i18n="cta.quote">Narxini bilish</a>
             <a class="btn btn--outline" id="heroPhone" href="tel:+998770002200">+998 77 000 22 00</a>
           </div>
-          <ul class="hero__stats" id="heroStats"></ul>
-          <div class="hero__langs"><ul id="heroLangs" aria-hidden="true"></ul></div>
         </div>
         <div class="quote" id="order">
           <h2 data-i18n="card.title">Narxini bilib oling</h2>
           <p class="quote__sub" data-i18n="form.sub">Maʼlumot qoldiring — narx va muddatni aniqlashtiramiz.</p>
           <form id="leadForm" method="post" novalidate>
             <div class="note">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4zM9 13l12-9"/></svg>
-              <p id="fileNote"><strong data-i18n="card.fileTitleUnavailable">Hujjatlar bo‘yicha telefon orqali bog‘laning</strong><span data-i18n="card.fileText">Forma fayl qabul qilmaydi.</span></p>
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4zM9 13l12-9"/></svg>
+              <p id="fileNote"><strong data-i18n="card.fileTitleUnavailable">Hujjatlar boʻyicha telefon orqali bogʻlaning</strong><span data-i18n="card.fileText">Forma fayl qabul qilmaydi.</span></p>
               <a class="note__btn" id="noteTelegram" target="_blank" rel="noopener noreferrer" hidden>Telegram</a>
             </div>
             <div class="field">
@@ -147,10 +154,89 @@
       </div>
     </section>
 
+    <section class="trust" data-i18n-label="trust.label" aria-label="Qisqacha">
+      <ul class="container trust__list" id="trustList"><li><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg><div><strong>16</strong><span>tarjima tili</span></div></li><li><svg width="24" height="24" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"></path></svg><div><strong>6</strong><span>xizmat turi</span></div></li><li><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"></circle><path d="m9.500 9 1.8 1.8L14.5 7.600M8.500 14l-1.500 7 5-2.500 5 2.500-1.500-7"></path></svg><div><strong>Notarial tasdiq</strong><span>kerak boʻlsa</span></div></li><li><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4"></path></svg><div><strong>NDA</strong><span>tashkilotlar bilan</span></div></li><li><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><div><strong>09:00–17:00</strong><span>Ish vaqti, Du–Ju</span></div></li></ul>
+    </section>
+
+    <section class="section" id="audience" aria-labelledby="audienceTitle">
+      <div class="container">
+        <header class="head"><h2 id="audienceTitle" data-i18n="audience.title">Kim uchun</h2></header>
+        <div class="audience">
+          <article class="card audience__card">
+            <h3 data-i18n="audience.personal.title">Shaxsiy hujjatlar</h3>
+            <p data-i18n="audience.personal.text">Chet elda oʻqish, ishlash, viza va boshqa rasmiy ishlar uchun.</p>
+            <ul class="checks">
+              <li data-i18n="audience.personal.items.0">Pasport</li>
+              <li data-i18n="audience.personal.items.1">Diplom va ilovasi</li>
+              <li data-i18n="audience.personal.items.2">Guvohnoma va maʼlumotnomalar</li>
+              <li data-i18n="audience.personal.items.3">Ishonchnoma</li>
+              <li data-i18n="audience.personal.items.4">Viza va oʻqish uchun hujjatlar</li>
+            </ul>
+            <div class="audience__actions"><a class="btn btn--accent" href="#order" data-service="written" data-i18n="audience.personal.cta">Hujjat narxini bilish</a></div>
+          </article>
+          <article class="card audience__card audience__card--org" id="business">
+            <h3 data-i18n="business.title">Tashkilotlar uchun</h3>
+            <p data-i18n="business.sub">Kompaniyalar, yuridik firmalar, banklar va tadbir tashkilotchilari uchun hamkorlik.</p>
+            <ul class="checks">
+              <li data-i18n="business.items.0">Shartnomalar, moliyaviy va texnik hujjatlar</li>
+              <li data-i18n="business.items.1">Muzokara va tadbirlarda ogʻzaki tarjima</li>
+              <li data-i18n="business.items.2">Kerak boʻlsa, NDA imzolanadi</li>
+              <li data-i18n="business.items.3">Korporativ shartnoma va bitta masʼul menejer</li>
+              <li data-i18n="business.items.4">Yuridik shaxslar uchun pul oʻtkazish orqali toʻlov</li>
+            </ul>
+            <div class="audience__actions">
+              <a class="btn btn--accent" href="#order" data-service="specialized" data-i18n="business.cta">Hamkorlik boʻyicha soʻrov</a>
+              <a class="audience__phone" id="bizPhone" href="tel:+998770002200">+998 77 000 22 00</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="guide">
+      <div class="container">
+        <header class="head"><h2 data-i18n="guide.title">Qaysi yoʻl kerak?</h2><p data-i18n="guide.sub">Hujjat qayerga topshirilishiga qarab tasdiqlash turi farq qiladi.</p></header>
+        <ul class="guide">
+          <li class="card">
+            <h3 data-i18n="guide.notary.name">Notarial tarjima</h3>
+            <p data-i18n="guide.notary.what">Tarjima notarial tartibda rasmiy tasdiqlanadi.</p>
+            <p class="guide__label" data-i18n="guide.whenLabel">Qachon kerak</p>
+            <p data-i18n="guide.notary.when">Qabul qiluvchi tashkilot tarjima nusxasi qonuniy tasdiqlanishini talab qilsa.</p>
+            <a class="more" href="#order" data-service="notary" data-i18n="guide.notary.cta">Notarial tarjima soʻrash</a>
+          </li>
+          <li class="card">
+            <h3 data-i18n="guide.apostille.name">Apostil</h3>
+            <p data-i18n="guide.apostille.what">Rasmiy hujjatdagi imzo va muhr haqiqiyligini tasdiqlovchi belgi.</p>
+            <p class="guide__label" data-i18n="guide.whenLabel">Qachon kerak</p>
+            <p data-i18n="guide.apostille.when">Hujjat 1961-yilgi Gaaga apostil konvensiyasiga aʼzo davlatga topshirilsa.</p>
+            <a class="more" href="#order" data-service="apostille" data-i18n="guide.apostille.cta">Apostil boʻyicha soʻrash</a>
+          </li>
+          <li class="card">
+            <h3 data-i18n="guide.consular.name">Konsullik legalizatsiyasi</h3>
+            <p data-i18n="guide.consular.what">Hujjat bir necha bosqichda tasdiqlanadi, oxirida — qabul qiluvchi davlat konsulligida.</p>
+            <p class="guide__label" data-i18n="guide.whenLabel">Qachon kerak</p>
+            <p data-i18n="guide.consular.when">Hujjat Gaaga apostil konvensiyasiga aʼzo boʻlmagan davlatga topshirilsa.</p>
+            <a class="more" href="#order" data-service="apostille" data-i18n="guide.consular.cta">Legalizatsiya boʻyicha soʻrash</a>
+          </li>
+        </ul>
+        <p class="footnote" data-i18n="guide.note">Aniq talabni hujjatni qabul qiluvchi tashkilotdan bilib oling.</p>
+      </div>
+    </section>
+
     <section class="section" id="services">
       <div class="container">
         <header class="head"><h2 data-i18n="services.title">Xizmatlar</h2><p data-i18n="services.sub">Bitta hujjatdan tortib tashkilot uchun doimiy tarjimagacha.</p></header>
-        <ul class="table" id="serviceList"><li class="cat"><div class="cat__name"><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"></path></svg><h3>Hujjatlar</h3></div><ul class="cat__items"><li><a href="#order" data-service="written" aria-label="Hujjatlarning yozma tarjimasi — Buyurtma berish">Hujjatlarning yozma tarjimasi</a><p>Pasport va guvohnoma · Diplom va maʼlumotnoma · Xat va boshqa hujjatlar</p></li><li><a href="#order" data-service="notary" aria-label="Notarial tasdiqlangan tarjima — Buyurtma berish">Notarial tasdiqlangan tarjima</a><p>Rasmiy idoralarga topshiriladigan tarjima · Notarial tasdiqlashga tayyorlab beramiz</p></li><li><a href="#order" data-service="apostille" aria-label="Apostil va legallashtirish boʻyicha yordam — Buyurtma berish">Apostil va legallashtirish boʻyicha yordam</a><p>Hujjat chet elda qabul qilinishi uchun kerakli tartibni aniqlaymiz · Rasmiylashtirishda yordam beramiz</p></li></ul></li><li class="cat"><div class="cat__name"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"></path></svg><h3>Biznes va yuridik</h3></div><ul class="cat__items"><li><a href="#order" data-service="specialized" aria-label="Yuridik, moliyaviy va texnik tarjima — Buyurtma berish">Yuridik, moliyaviy va texnik tarjima</a><p>Shartnoma va ustav · Hisobot, yoʻriqnoma va texnik hujjatlar · Sohaga mos atamalar</p></li></ul></li><li class="cat"><div class="cat__name"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg><h3>Ogʻzaki</h3></div><ul class="cat__items"><li><a href="#order" data-service="interpreting" aria-label="Sinxron va ketma-ket tarjima — Buyurtma berish">Sinxron va ketma-ket tarjima</a><p>Muzokaralar va konferensiyalar · Taqdimotlar va tadbirlar uchun tarjimonlar</p></li></ul></li><li class="cat"><div class="cat__name"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4M3 9h18"></path></svg><h3>Raqamli</h3></div><ul class="cat__items"><li><a href="#order" data-service="localization" aria-label="Sayt va marketing materiallari lokalizatsiyasi — Buyurtma berish">Sayt va marketing materiallari lokalizatsiyasi</a><p>Sayt va ilova · Katalog va reklama matnlari · Auditoriyangiz tiliga moslashtirish</p></li></ul></li></ul>
+        <ul class="services" id="serviceList"><li class="card service"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"></path></svg><h3><a href="#order" data-service="written">Hujjatlarning yozma tarjimasi</a></h3><p>Hujjat mazmunini kerakli tilga aniq oʻgiramiz.</p><ul class="chips"><li>Pasport</li><li>Diplom</li><li>Maʼlumotnoma</li><li>Xatlar</li></ul></li><li class="card service"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"></circle><path d="m9.500 9 1.8 1.8L14.5 7.600M8.500 14l-1.500 7 5-2.500 5 2.500-1.500-7"></path></svg><h3><a href="#order" data-service="notary">Notarial tasdiqlangan tarjima</a></h3><p>Rasmiy idoralarga topshiriladigan tarjima.</p><ul class="chips"><li>Guvohnomalar</li><li>Diplom</li><li>Ishonchnoma</li></ul></li><li class="card service"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg><h3><a href="#order" data-service="apostille">Apostil va legallashtirish boʻyicha yordam</a></h3><p>Chet elda qabul qilinishi uchun kerakli tartibni aniqlaymiz.</p><ul class="chips"><li>Taʼlim hujjatlari</li><li>Guvohnomalar</li><li>Rasmiy maʼlumotnomalar</li></ul></li><li class="card service"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"></path></svg><h3><a href="#order" data-service="specialized">Yuridik, moliyaviy va texnik tarjima</a></h3><p>Soha atamalariga mos tarjima.</p><ul class="chips"><li>Shartnoma</li><li>Ustav</li><li>Hisobot</li><li>Yoʻriqnoma</li></ul></li><li class="card service"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg><h3><a href="#order" data-service="interpreting">Sinxron va ketma-ket tarjima</a></h3><p>Uchrashuv va tadbirlar uchun tarjimonlar.</p><ul class="chips"><li>Muzokaralar</li><li>Konferensiyalar</li><li>Taqdimotlar</li></ul></li><li class="card service"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4M3 9h18"></path></svg><h3><a href="#order" data-service="localization">Sayt va marketing materiallari lokalizatsiyasi</a></h3><p>Matnlarni auditoriyangiz tiliga moslashtiramiz.</p><ul class="chips"><li>Sayt</li><li>Ilova</li><li>Katalog</li><li>Reklama matnlari</li></ul></li></ul>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="prices">
+      <div class="container prices">
+        <header class="head"><h2 id="pricesTitle" data-i18n="priceList.title">Narxlar</h2><p data-i18n="priceList.note">Narx til va hajmga bogʻliq. Aniq narx hujjat koʻrilgandan keyin aytiladi.</p></header>
+        <table class="pricetable" aria-labelledby="pricesTitle">
+          <thead><tr><th scope="col" data-i18n="priceList.doc">Hujjat</th><th scope="col" data-i18n="priceList.price">Narx</th></tr></thead>
+          <tbody id="priceRows"><tr><th scope="row">Pasport</th><td><a href="#order" class="price-ask" data-service="written" aria-label="Narxini soʻrash: Pasport">Narxini soʻrash</a></td></tr><tr><th scope="row">Diplom va ilovasi</th><td><a href="#order" class="price-ask" data-service="written" aria-label="Narxini soʻrash: Diplom va ilovasi">Narxini soʻrash</a></td></tr><tr><th scope="row">Tugʻilganlik yoki nikoh guvohnomasi</th><td><a href="#order" class="price-ask" data-service="written" aria-label="Narxini soʻrash: Tugʻilganlik yoki nikoh guvohnomasi">Narxini soʻrash</a></td></tr><tr><th scope="row">Ishonchnoma</th><td><a href="#order" class="price-ask" data-service="notary" aria-label="Narxini soʻrash: Ishonchnoma">Narxini soʻrash</a></td></tr><tr><th scope="row">Maʼlumotnoma, spravka</th><td><a href="#order" class="price-ask" data-service="written" aria-label="Narxini soʻrash: Maʼlumotnoma, spravka">Narxini soʻrash</a></td></tr><tr><th scope="row">Shartnoma</th><td><a href="#order" class="price-ask" data-service="specialized" aria-label="Narxini soʻrash: Shartnoma">Narxini soʻrash</a></td></tr><tr><th scope="row">Bank yoki moliyaviy hisobot</th><td><a href="#order" class="price-ask" data-service="specialized" aria-label="Narxini soʻrash: Bank yoki moliyaviy hisobot">Narxini soʻrash</a></td></tr></tbody>
+        </table>
       </div>
     </section>
 
@@ -180,59 +266,17 @@
       </div>
     </section>
 
-    <section class="band" aria-labelledby="bandTitle">
-      <div class="container band__inner">
-        <div>
-          <h2 id="bandTitle" data-i18n="band.title">Korporativ shartnoma, NDA va pul oʻtkazish — doimiy hamkorlik uchun</h2>
-          <p data-i18n="band.text">Doimiy buyurtmalar uchun shartlar bir marta kelishiladi.</p>
-        </div>
-        <a class="btn btn--accent" href="#order" data-i18n="business.cta">Hamkorlik boʻyicha soʻrov</a>
-      </div>
-    </section>
-
-
-    <section class="section section--tint" id="process">
+    <section class="section" id="process">
       <div class="container">
         <header class="head"><h2 data-i18n="process.title">Qanday ishlaymiz</h2><p data-i18n="process.sub">Hujjatni yuborishdan topshirishgacha toʻrt qadam.</p></header>
-        <ol class="flow" id="stepList"><li><b aria-hidden="true">1</b><h3>Hujjatni yuborasiz</h3></li><li><b aria-hidden="true">2</b><h3>Narx va muddat</h3></li><li><b aria-hidden="true">3</b><h3>Tarjima va tahrir</h3></li><li><b aria-hidden="true">4</b><h3>Topshirish</h3></li></ol>
-        <ol class="flowtext" id="stepText"><li>Telegram orqali fayl yoki rasmini yuboring, yoxud formani toʻldiring.</li><li>Hajmni baholaymiz, narx va muddatni siz bilan kelishib olamiz.</li><li>Tarjima qilamiz, tahrirlaymiz va kerak boʻlsa notarial tasdiqlaymiz.</li><li>Tayyor hujjatni ofisdan olib ketasiz yoki yetkazib berishni kelishamiz.</li></ol>
+        <ol class="steps" id="stepList"><li class="card"><b aria-hidden="true">1</b><h3>Hujjatni yuborasiz</h3><p>Telegram orqali fayl yoki rasmini yuboring, yoxud formani toʻldiring.</p></li><li class="card"><b aria-hidden="true">2</b><h3>Narx va muddat</h3><p>Hajmni baholaymiz, narx va muddatni siz bilan kelishib olamiz.</p></li><li class="card"><b aria-hidden="true">3</b><h3>Tarjima va tahrir</h3><p>Tarjima qilamiz, tahrirlaymiz va kerak boʻlsa notarial tasdiqlaymiz.</p></li><li class="card"><b aria-hidden="true">4</b><h3>Topshirish</h3><p>Tayyor hujjatni ofisdan olasiz.</p></li></ol>
       </div>
     </section>
 
-    <section class="section" id="facts">
-      <div class="container">
-        <header class="head"><h2 data-i18n="facts.title">Raqamlar va faktlar</h2></header>
-        <ul class="facts" id="stats"><li class=""><strong>16</strong><span>ish tillari</span></li><li class=""><strong>6</strong><span>xizmat turi</span></li><li class="facts__wide"><strong>09:00–17:00</strong><span>Ish vaqti, Du–Ju</span></li></ul>
-      </div>
-    </section>
-
-    <section class="section section--join" id="languages">
+    <section class="section section--tint section--tight" id="languages">
       <div class="container">
         <header class="head"><h2 data-i18n="languages.title">Tillar</h2><p data-i18n="languages.sub">Kerakli til yoki juftlik roʻyxatda boʻlmasa, menejerdan soʻrang.</p></header>
         <ul class="langs" id="langList"><li><b aria-hidden="true">uz</b><span>Oʻzbek</span></li><li><b aria-hidden="true">ru</b><span>Rus</span></li><li><b aria-hidden="true">en</b><span>Ingliz</span></li><li><b aria-hidden="true">de</b><span>Nemis</span></li><li><b aria-hidden="true">fr</b><span>Fransuz</span></li><li><b aria-hidden="true">es</b><span>Ispan</span></li><li><b aria-hidden="true">it</b><span>Italyan</span></li><li><b aria-hidden="true">tr</b><span>Turk</span></li><li><b aria-hidden="true">ar</b><span>Arab</span></li><li><b aria-hidden="true">zh</b><span>Xitoy</span></li><li><b aria-hidden="true">ko</b><span>Koreys</span></li><li><b aria-hidden="true">ja</b><span>Yapon</span></li><li><b aria-hidden="true">kk</b><span>Qozoq</span></li><li><b aria-hidden="true">ky</b><span>Qirgʻiz</span></li><li><b aria-hidden="true">tg</b><span>Tojik</span></li><li><b aria-hidden="true">fa</b><span>Fors</span></li></ul>
-      </div>
-    </section>
-
-    <section class="section section--tint" id="business">
-      <div class="container">
-        <header class="head"><h2 data-i18n="business.title">Tashkilotlar uchun</h2><p data-i18n="business.sub">Kompaniyalar, yuridik firmalar, banklar va tadbir tashkilotchilari uchun hamkorlik.</p></header>
-        <div class="biz">
-        <div class="biz__panel">
-          <svg class="biz__art" viewBox="0 0 120 96" aria-hidden="true"><rect x="30" y="10" width="54" height="68" rx="6"/><rect x="20" y="18" width="54" height="68" rx="6"/><path d="M31 36h32M31 46h32M31 56h20"/><circle cx="78" cy="70" r="14"/><path d="M72 70l4 4 8-8"/></svg>
-          <p class="biz__kicker" data-i18n="bizPanel.title">Kim bilan ishlaymiz</p>
-          <ul class="biz__who">
-            <li data-i18n="bizPanel.who.0">Kompaniyalar</li>
-            <li data-i18n="bizPanel.who.1">Yuridik firmalar</li>
-            <li data-i18n="bizPanel.who.2">Banklar</li>
-            <li data-i18n="bizPanel.who.3">Tadbir tashkilotchilari</li>
-          </ul>
-          <div class="biz__actions">
-            <a class="btn btn--accent" href="#order" data-i18n="business.cta">Hamkorlik boʻyicha soʻrov</a>
-            <a class="biz__phone" id="bizPhone" href="tel:+998770002200">+998 77 000 22 00</a>
-          </div>
-        </div>
-        <ul class="perks" id="perkList"><li><h3>Korporativ shartnoma</h3><p>Doimiy buyurtmalar uchun shartlar bir marta kelishiladi.</p></li><li><h3>NDA va maxfiylik</h3><p>Kerak boʻlsa, maʼlumotlarni oshkor qilmaslik kelishuvi imzolanadi.</p></li><li><h3>Pul oʻtkazish</h3><p>Yuridik shaxslarga hisob-faktura taqdim etiladi, toʻlov bank orqali.</p></li><li><h3>Shaxsiy menejer</h3><p>Buyurtmalaringiz boʻyicha bitta masʼul xodim bilan ishlaysiz.</p></li></ul>
-        </div>
       </div>
     </section>
 
@@ -253,7 +297,7 @@
     <section class="section" id="faq">
       <div class="container faq">
         <header class="head"><h2 data-i18n="faq.title">Koʻp soʻraladigan savollar</h2></header>
-        <div id="faqList"><details><summary>Tarjima qancha vaqtda tayyor boʻladi?</summary><p>Hajm, til juftligi va mavzuga bogʻliq. Muddat ish boshlanishidan oldin kelishiladi; shoshilinch buyurtma imkoniyatini menejerdan soʻrang.</p></details><details><summary>Notarial tasdiqlash qachon kerak?</summary><p>Odatda hujjat davlat idorasi, konsullik, sud yoki oʻquv muassasasiga topshirilganda. Aniq talabni hujjatni qabul qiluvchi tashkilotdan bilib oling.</p></details><details><summary>Apostil nima?</summary><p>Bu rasmiy hujjat Gaaga konvensiyasiga aʼzo boshqa davlatda qabul qilinishi uchun qoʻyiladigan tasdiq. Aʼzo boʻlmagan davlatlar uchun konsullik legallashtiruvi talab qilinishi mumkin.</p></details><details><summary>Qaysi formatdagi fayllarni yuborish mumkin?</summary><p>Word, Excel, PowerPoint, PDF, shuningdek aniq suratga olingan yoki skanerlangan rasm. Boshqa format boʻlsa, menejerdan soʻrang.</p></details><details><summary>Notarial tarjima uchun hujjat asli kerakmi?</summary><p>Koʻpincha kerak boʻladi. Narx soʻrash uchun rasm yetarli, asl nusxa boʻyicha talabni menejer aytadi.</p></details><details><summary>Maʼlumotlarim maxfiy saqlanadimi?</summary><p>Hujjatlar faqat buyurtmani bajarish uchun ishlatiladi. Tashkilotlar bilan alohida NDA imzolash mumkin.</p></details><details><summary>Toʻlov qanday qilinadi?</summary><p>Toʻlov usuli va tartibi buyurtma tasdiqlanayotganda kelishiladi. Yuridik shaxslar pul oʻtkazish orqali toʻlashi mumkin.</p></details></div>
+        <div id="faqList"><details><summary>Tarjima qancha vaqtda tayyor boʻladi?</summary><p>Hajm, til juftligi va mavzuga bogʻliq. Muddat ish boshlanishidan oldin kelishiladi; shoshilinch buyurtma imkoniyatini menejerdan soʻrang.</p></details><details><summary>Qaysi formatdagi fayllarni yuborish mumkin?</summary><p>Word, Excel, PowerPoint, PDF, shuningdek aniq suratga olingan yoki skanerlangan rasm. Boshqa format boʻlsa, menejerdan soʻrang.</p></details><details><summary>Notarial tarjima uchun hujjat asli kerakmi?</summary><p>Koʻpincha kerak boʻladi. Narx soʻrash uchun rasm yetarli, asl nusxa boʻyicha talabni menejer aytadi.</p></details><details><summary>Maʼlumotlarim maxfiy saqlanadimi?</summary><p>Hujjatlar faqat buyurtmani bajarish uchun ishlatiladi. Tashkilotlar bilan alohida NDA imzolash mumkin.</p></details><details><summary>Toʻlov qanday qilinadi?</summary><p>Toʻlov usuli va tartibi buyurtma tasdiqlanayotganda kelishiladi. Yuridik shaxslar pul oʻtkazish orqali toʻlashi mumkin.</p></details></div>
       </div>
     </section>
 
@@ -263,9 +307,9 @@
         <div class="office">
           <div>
             <address class="contacts" id="contacts"><div><span>Manzil</span><div>Toshkent, Chilonzor tumani, Furqat koʻchasi, 11A</div></div><div><span>Ish vaqti</span><div>Du–Ju 09:00–17:00</div></div><div><span>Telefon</span><div><a href="tel:+998770002200">+998 77 000 22 00</a></div></div></address>
-            <div class="maplinks" id="mapLinks"><a href="https://www.google.com/maps/search/?api=1&amp;query=41.30813,69.24510" target="_blank" rel="noopener noreferrer" class=""><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Google Maps</a><a href="https://yandex.uz/maps/?pt=69.24510,41.30813&amp;z=17&amp;l=map" target="_blank" rel="noopener noreferrer" class=""><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Yandex Maps</a></div>
+            <div class="maplinks" id="mapLinks"><a href="https://www.google.com/maps/search/?api=1&amp;query=41.30813,69.24510" target="_blank" rel="noopener noreferrer" class=""><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Google Maps</a><a href="https://yandex.uz/maps/?pt=69.24510,41.30813&amp;z=17&amp;l=map" target="_blank" rel="noopener noreferrer" class=""><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Yandex Maps</a></div>
           </div>
-          <div class="map" id="mapBox"><iframe id="map" loading="lazy" width="600" height="380" referrerpolicy="strict-origin-when-cross-origin" title="Xarita"></iframe></div>
+          <div class="map" id="mapBox"><a class="map__fallback" id="mapOpen" target="_blank" rel="noopener noreferrer" data-i18n="contacts.openMap">Xaritani ochish</a><iframe id="map" width="600" height="380" referrerpolicy="strict-origin-when-cross-origin" title="Xarita"></iframe></div>
         </div>
       </div>
     </section>
@@ -277,7 +321,7 @@
             <p data-i18n="closing.text">Maʼlumot qoldiring yoki qoʻngʻiroq qiling — narx va muddatni oldindan kelishamiz.</p>
           </div>
           <div class="closing__actions">
-            <a class="btn btn--accent" href="#order" data-i18n="form.submit">Soʻrov yuborish</a>
+            <a class="btn btn--accent" href="#order" data-i18n="cta.quote">Narxini bilish</a>
             <a class="btn btn--light" id="closingPhone" href="tel:+998770002200">+998 77 000 22 00</a>
           </div>
         </div>
@@ -295,15 +339,17 @@
         <p class="footer__title" data-i18n="footer.pages">Boʻlimlar</p>
         <ul class="footer__nav">
           <li><a href="#services" data-i18n="nav.services">Xizmatlar</a></li>
+          <li><a href="#prices" data-i18n="nav.prices">Narxlar</a></li>
+          <li><a href="#guide" data-i18n="nav.guide">Tasdiqlash</a></li>
           <li><a href="#process" data-i18n="nav.process">Jarayon</a></li>
-          <li><a href="#business" data-i18n="nav.business">Biznesga</a></li>
+          <li><a href="#audience" data-i18n="nav.business">Kim uchun</a></li>
           <li><a href="#faq" data-i18n="nav.faq">Savollar</a></li>
           <li><a href="#contact" data-i18n="nav.contacts">Aloqa</a></li>
         </ul>
       </nav>
       <div>
         <p class="footer__title" data-i18n="footer.contacts">Bizning kontaktlar</p>
-        <ul class="footer__contacts" id="footerContacts"><li><a href="tel:+998770002200">+998 77 000 22 00</a></li></ul>
+        <ul class="footer__contacts" id="footerContacts"><li><a class="footer__phone" href="tel:+998770002200">+998 77 000 22 00</a></li><li class="footer__info"><span>Manzil</span>Toshkent, Chilonzor tumani, Furqat koʻchasi, 11A</li><li class="footer__info"><span>Ish vaqti</span>Du–Ju 09:00–17:00</li></ul>
       </div>
       <div id="footerSocial" hidden>
         <p class="footer__title" data-i18n="footer.social">Ijtimoiy tarmoqlar</p>
@@ -313,7 +359,13 @@
     </div>
   </footer>
 
-  <a class="totop" id="toTop" href="#top" data-i18n-label="a11y.top" aria-label="Yuqoriga" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+  <a class="totop" id="toTop" href="#top" data-i18n-label="a11y.top" aria-label="Yuqoriga" hidden><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+
+  <div class="mbar">
+    <a class="btn btn--outline" id="barCall" href="tel:+998770002200" data-i18n="cta.call">Qoʻngʻiroq</a>
+    <a class="btn btn--outline" id="barTelegram" target="_blank" rel="noopener noreferrer" hidden>Telegram</a>
+    <a class="btn btn--accent" href="#order" data-i18n="cta.quote">Narxini bilish</a>
+  </div>
 
 </body>
 </html>

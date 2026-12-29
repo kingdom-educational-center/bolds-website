@@ -57,22 +57,17 @@
     specialized: '<path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
     interpreting: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
     localization: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M3 9h18"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    shield: '<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4"/>',
+    layers: '<path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/>',
     pin: '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
     telegram: '<path d="M21 4 3 11l6 2 2 6 3-4 5 4zM9 13l12-9"/>',
     instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   };
-  // categories of the services table; ids not listed here fall into the first one
-  const GROUPS = [
-    { id: "documents", icon: "written", services: ["written", "notary", "apostille"] },
-    { id: "business", icon: "specialized", services: ["specialized"] },
-    { id: "spoken", icon: "interpreting", services: ["interpreting"] },
-    { id: "digital", icon: "localization", services: ["localization"] },
-  ];
-
   function icon(name) {
     const span = el("span", { "aria-hidden": "true" });
-    span.innerHTML = '<svg viewBox="0 0 24 24">' + ICONS[name] + "</svg>";
+    span.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24">' + ICONS[name] + "</svg>";
     return span.firstChild;
   }
 
@@ -98,28 +93,26 @@
   }
 
   function renderLists() {
-    const grouped = GROUPS.flatMap((g) => g.services);
-    $("#serviceList").replaceChildren(...GROUPS.map((group, i) => {
-      const ids = config.services.filter((id) => group.services.includes(id) || (i === 0 && !grouped.includes(id)));
-      if (!ids.length) return null;
-      return el("li", { class: "cat" },
-        el("div", { class: "cat__name" }, icon(group.icon), el("h3", {}, t("services.groups." + group.id))),
-        el("ul", { class: "cat__items" }, ...ids.map((id) => {
-          const name = t("services.items." + id + ".name");
-          return el("li", {},
-            el("a", { href: "#order", "data-service": id, "aria-label": name + " — " + t("services.order") }, name),
-            el("p", {}, t("services.items." + id + ".points").join(" · ")));
-        })));
-    }).filter(Boolean));
+    $("#serviceList").replaceChildren(...config.services.map((id) => {
+      const name = t("services.items." + id + ".name");
+      return el("li", { class: "card service" }, icon(id in ICONS ? id : "written"),
+        el("h3", {}, el("a", { href: "#order", "data-service": id }, name)),
+        el("p", {}, t("services.items." + id + ".text")),
+        el("ul", { class: "chips" }, ...t("services.items." + id + ".docs").map((doc) => el("li", {}, doc))));
+    }));
+    $("#priceRows").replaceChildren(...config.priceList.map((item) => {
+      const name = t("priceList.items." + item.id);
+      const ask = t("priceList.ask");
+      // narrow no-break spaces between thousands
+      const price = item.price == null
+        ? el("a", { href: "#order", class: "price-ask", "data-service": item.service, "aria-label": ask + ": " + name }, ask)
+        : t("priceList.from").replace("{price}", formatUZS(item.price).replace(/\u00a0/g, "\u202f"));
+      return el("tr", {}, el("th", { scope: "row" }, name), el("td", {}, price));
+    }));
     $("#langList").replaceChildren(...config.languages.map((l) =>
       el("li", {}, el("b", { "aria-hidden": "true" }, l.code), el("span", {}, l.name[lang]))));
-    const steps = t("process.items");
-    $("#stepList").replaceChildren(...steps.map((item, i) =>
-      el("li", {}, el("b", { "aria-hidden": "true" }, String(i + 1)), el("h3", {}, item.title))));
-    $("#stepText").replaceChildren(...steps.map((item) => el("li", {}, item.text)));
-    $("#perkList").replaceChildren(...t("business.items").map((item) =>
-      el("li", {}, el("h3", {}, item.title), el("p", {}, item.text))));
-    $("#heroPoints").replaceChildren(...t("form.points").map((p) => el("li", {}, p)));
+    $("#stepList").replaceChildren(...t("process.items").map((item, i) =>
+      el("li", { class: "card" }, el("b", { "aria-hidden": "true" }, String(i + 1)), el("h3", {}, item.title), el("p", {}, item.text))));
 
     const open = $$("#faqList details").map((d) => d.open);
     $("#faqList").replaceChildren(...t("faq.items").map((item, i) => {
@@ -130,22 +123,18 @@
 
     // only facts that follow from the config, plus the manually confirmed ones in config.stats
     const hours = local(config.contacts.hours);
-    const stats = [
-      { value: config.languages.length, label: t("stats.languages") },
-      { value: config.services.length, label: t("stats.services") },
+    const space = hours.indexOf(" ");
+    const facts = [
+      { icon: "apostille", value: config.languages.length, label: t("trust.languages") },
+      { icon: "layers", value: config.services.length, label: t("trust.services") },
+      config.services.includes("notary") ? { icon: "notary", value: t("trust.notary"), label: t("trust.notaryNote") } : null,
+      { icon: "shield", value: t("trust.nda"), label: t("trust.ndaNote") },
       // "Du–Ju 09:00–17:00" -> big time, small days
-      hours ? { value: hours.slice(hours.indexOf(" ") + 1), label: t("contacts.hours") + (hours.includes(" ") ? ", " + hours.slice(0, hours.indexOf(" ")) : ""), wide: true } : null,
-      ...config.stats.map((s) => ({ value: s.value, label: local(s.label) })),
+      hours ? { icon: "clock", value: hours.slice(space + 1), label: t("contacts.hours") + (space > 0 ? ", " + hours.slice(0, space) : "") } : null,
+      ...config.stats.map((s) => ({ icon: "written", value: s.value, label: local(s.label) })),
     ].filter((s) => s && s.value);
-    // the same confirmed facts, compact, in the hero; then the language codes
-    $("#heroStats").replaceChildren(...stats.slice(0, 3).map((s) =>
-      el("li", {}, el("strong", {}, String(s.value)), el("span", {}, s.label))));
-    const codes = config.languages.map((l) => (l.code || l).toString().toUpperCase());
-    $("#heroLangs").replaceChildren(...codes.slice(0, 8).map((c) => el("li", {}, c)),
-      codes.length > 8 ? el("li", { class: "more" }, "+" + (codes.length - 8)) : null);
-    $("#stats").hidden = !stats.length;
-    $("#stats").replaceChildren(...stats.map((s) =>
-      el("li", { class: s.wide ? "facts__wide" : "" }, el("strong", {}, String(s.value)), el("span", {}, s.label))));
+    $("#trustList").replaceChildren(...facts.map((s) =>
+      el("li", {}, icon(s.icon), el("div", {}, el("strong", {}, String(s.value)), el("span", {}, s.label)))));
 
     $("#clients").hidden = !config.clients.length;
     $("#clientList").replaceChildren(...config.clients.map((client) =>
@@ -166,6 +155,10 @@
     const frame = $("#map");
     if (mapSrc && frame.getAttribute("src") !== mapSrc) frame.setAttribute("src", mapSrc);
   }
+  // the empty frame stays invisible until it loads, so the placeholder shows through
+  $("#map").addEventListener("load", (e) => {
+    if (e.target.getAttribute("src")) e.target.classList.add("is-loaded");
+  });
   if (!mapNear) {
     const watcher = new IntersectionObserver((entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;
@@ -182,6 +175,7 @@
     try { point = new URL(config.contacts.mapUrl).searchParams.get("pt"); } catch (e) { /* no map */ }
     $("#mapBox").hidden = !point;
     if (!point) return;
+    $("#mapOpen").href = config.contacts.mapUrl;
     const src = "https://yandex.uz/map-widget/v1/?" + new URLSearchParams({
       ll: point, z: "16", pt: point + ",pm2rdm", lang: { uz: "uz_UZ", ru: "ru_RU", en: "en_US" }[lang],
     });
@@ -194,18 +188,27 @@
   // missing values are simply not rendered
   function renderContacts() {
     const c = config.contacts;
-    ["#headerPhone", "#menuPhone", "#heroPhone", "#closingPhone", "#bizPhone"].forEach((id) => {
+    ["#topPhone", "#menuPhone", "#heroPhone", "#closingPhone", "#bizPhone"].forEach((id) => {
       const a = $(id);
       a.hidden = !c.phone;
       if (c.phone) { a.href = telHref(c.phone); a.textContent = c.phone; }
     });
-    $("#headerHours").textContent = local(c.hours);
+    $("#topHours").textContent = local(c.hours);
+    $("#topAddress").textContent = local(c.address);
+    $("#topAddress").hidden = !local(c.address);
 
-    ["#heroTelegram", "#noteTelegram"].forEach((id) => {
+    const link = (id, url) => {
       const a = $(id);
-      a.hidden = !telegramUrl();
-      if (telegramUrl()) a.href = telegramUrl();
-    });
+      a.hidden = !url;
+      if (url) a.href = url;
+    };
+    link("#topTelegram", c.telegram);
+    link("#noteTelegram", telegramUrl());
+    link("#barTelegram", telegramUrl());
+    // mobile bar: Telegram takes the call button's place only when configured
+    const call = $("#barCall");
+    call.hidden = Boolean(telegramUrl()) || !c.phone;
+    if (c.phone) call.href = telHref(c.phone);
 
     $("#fileNote strong").textContent = t(telegramUrl() ? "card.fileTitle" : "card.fileTitleUnavailable");
 
@@ -236,7 +239,14 @@
       mail,
     ].filter(Boolean));
 
-    $("#footerContacts").replaceChildren(...phones().map((p) => el("li", {}, el("a", { href: telHref(p) }, p))));
+    const info = (label, value) => el("li", { class: "footer__info" }, el("span", {}, label), value);
+    $("#footerContacts").replaceChildren(...[
+      ...phones().map((p) => el("li", {}, el("a", { class: "footer__phone", href: telHref(p) }, p))),
+      local(c.address) ? info(t("contacts.address"), local(c.address)) : null,
+      local(c.hours) ? info(t("contacts.hours"), local(c.hours)) : null,
+      telegramUrl() ? el("li", {}, external(telegramUrl(), "Telegram")) : null,
+      c.email ? el("li", {}, el("a", { href: "mailto:" + c.email }, c.email)) : null,
+    ].filter(Boolean));
     const social = [["Telegram", "telegram", c.telegram || c.telegramBot], ["Instagram", "instagram", c.instagram]]
       .filter(([, , url]) => url)
       .map(([label, name, url]) => {
@@ -624,18 +634,20 @@
     finish(ok ? "ok" : "error", data);
   });
 
-  /* ---------- services table ---------- */
+  /* ---------- quote links ---------- */
 
-  // a service name picks it in the form; the anchor itself does the scrolling
-  $("#serviceList").addEventListener("click", (event) => {
-    const link = event.target.closest("a[data-service]");
-    if (!link) return;
+  // every "#order" link brings the form into view and focuses it; data-service preselects
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href="#order"]');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
     if (sending) return;
     result = null;
     renderResult();
-    fields.service.value = link.dataset.service;
-    setError("service", null);
+    if (link.dataset.service) {
+      fields.service.value = link.dataset.service;
+      setError("service", null);
+    }
     $("#order").scrollIntoView();
     fields.service.focus({ preventScroll: true });
   });
