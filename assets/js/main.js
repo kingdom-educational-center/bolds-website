@@ -137,6 +137,12 @@
       hours ? { value: hours.slice(hours.indexOf(" ") + 1), label: t("contacts.hours") + (hours.includes(" ") ? ", " + hours.slice(0, hours.indexOf(" ")) : ""), wide: true } : null,
       ...config.stats.map((s) => ({ value: s.value, label: local(s.label) })),
     ].filter((s) => s && s.value);
+    // the same confirmed facts, compact, in the hero; then the language codes
+    $("#heroStats").replaceChildren(...stats.slice(0, 3).map((s) =>
+      el("li", {}, el("strong", {}, String(s.value)), el("span", {}, s.label))));
+    const codes = config.languages.map((l) => (l.code || l).toString().toUpperCase());
+    $("#heroLangs").replaceChildren(...codes.slice(0, 8).map((c) => el("li", {}, c)),
+      codes.length > 8 ? el("li", { class: "more" }, "+" + (codes.length - 8)) : null);
     $("#stats").hidden = !stats.length;
     $("#stats").replaceChildren(...stats.map((s) =>
       el("li", { class: s.wide ? "facts__wide" : "" }, el("strong", {}, String(s.value)), el("span", {}, s.label))));

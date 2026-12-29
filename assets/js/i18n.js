@@ -10,6 +10,8 @@ window.BOLDS_I18N = {
     nav: { services: "Xizmatlar", price: "Narx", process: "Jarayon", business: "Biznesga", faq: "Savollar", contacts: "Aloqa" },
     hero: {
       title: "Biznes va hujjatlar uchun aniq tarjima",
+      titleA: "Biznes va hujjatlar uchun",
+      titleB: "aniq tarjima",
       sub: "Yozma va ogʻzaki tarjima · Toshkent",
       ctaTelegram: "Telegramda yozish",
     },
@@ -140,6 +142,8 @@ window.BOLDS_I18N = {
     nav: { services: "Услуги", price: "Цена", process: "Этапы", business: "Бизнесу", faq: "Вопросы", contacts: "Контакты" },
     hero: {
       title: "Точный перевод для бизнеса и документов",
+      titleA: "Для бизнеса и документов —",
+      titleB: "точный перевод",
       sub: "Письменный и устный перевод · Ташкент",
       ctaTelegram: "Написать в Telegram",
     },
@@ -270,6 +274,8 @@ window.BOLDS_I18N = {
     nav: { services: "Services", price: "Price", process: "Process", business: "Business", faq: "FAQ", contacts: "Contacts" },
     hero: {
       title: "Precise translation for business and documents",
+      titleA: "For business and documents —",
+      titleB: "precise translation",
       sub: "Written translation and interpreting · Tashkent",
       ctaTelegram: "Message on Telegram",
     },
