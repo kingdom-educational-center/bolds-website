@@ -19,7 +19,7 @@
   <link rel="alternate" hreflang="en" href="https://kingdom-educational-center.github.io/bolds-website/?lang=en">
   <link rel="alternate" hreflang="x-default" href="https://kingdom-educational-center.github.io/bolds-website/">
   <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#0a0f1c">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="assets/img/favicon-16.png" type="image/png" sizes="16x16">
   <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
@@ -39,15 +39,16 @@
       }
     })(document.documentElement);
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=5c">
-  <script src="assets/js/config.js?v=5c" defer></script>
-  <script src="assets/js/i18n.js?v=5c" defer></script>
-  <script src="assets/js/main.js?v=5c" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
+  <script src="assets/js/config.js?v=6" defer></script>
+  <script src="assets/js/i18n.js?v=6" defer></script>
+  <script src="assets/js/main.js?v=6" defer></script>
+  <script src="assets/js/fx.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Asosiy qismga oʻtish</a>
 
-  <div class="topbar">
+  <div class="topbar dark">
     <div class="container topbar__inner">
       <a class="topbar__phone" id="topPhone" href="tel:+998770002200">+998 77 000 22 00</a>
       <span class="topbar__hours" id="topHours">Du–Ju 09:00–17:00</span>
@@ -61,9 +62,9 @@
     </div>
   </div>
 
-  <header class="header">
+  <header class="header dark">
     <div class="container header__inner">
-      <a class="brand" href="#top"><img src="assets/img/logo.png" srcset="assets/img/logo.png 1x, assets/img/logo@1.25x.png 1.25x, assets/img/logo@1.5x.png 1.5x, assets/img/logo@2x.png 2x, assets/img/logo@2.5x.png 2.5x, assets/img/logo@3x.png 3x" width="129" height="24" alt="Bold Steps"></a>
+      <a class="brand" href="#top"><img src="assets/img/logo-light.png" srcset="assets/img/logo-light.png 1x, assets/img/logo-light@1.25x.png 1.25x, assets/img/logo-light@1.5x.png 1.5x, assets/img/logo-light@2x.png 2x, assets/img/logo-light@2.5x.png 2.5x, assets/img/logo-light@3x.png 3x" width="129" height="24" alt="Bold Steps"></a>
       <nav class="nav" id="nav" data-i18n-label="a11y.mainNav" aria-label="Asosiy menyu">
         <div class="nav__links">
           <a href="#services" data-i18n="nav.services">Xizmatlar</a>
@@ -85,8 +86,12 @@
   <main id="main">
     <noscript><p class="container noscript">Sayt ishlashi uchun JavaScript yoqilgan boʻlishi kerak. / Включите JavaScript. / Please enable JavaScript.</p></noscript>
 
-    <section class="hero" id="top">
+    <section class="hero dark" id="top">
       <div class="container hero__inner">
+        <div class="morph">
+          <p class="morph__window" id="morph" aria-hidden="true"><span class="morph__word is-in" lang="uz">Tarjima</span></p>
+          <button class="morph__toggle" id="morphToggle" type="button" data-i18n-label="a11y.pause" aria-label="Animatsiyani toʻxtatish" aria-pressed="false" hidden><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="m8 5 11 7-11 7z"/></svg></button>
+        </div>
         <div class="hero__copy">
           <h1 data-i18n="hero.title">Tarjima, notarial tasdiq va apostil — bir joyda</h1>
           <p class="hero__lead" data-i18n="hero.lead">Toshkentda shaxsiy va tashkilot hujjatlari uchun yozma va ogʻzaki tarjima.</p>
@@ -100,7 +105,13 @@
             <a class="btn btn--outline" id="heroPhone" href="tel:+998770002200">+998 77 000 22 00</a>
           </div>
         </div>
-        <div class="quote" id="order">
+        <div class="quote paper" id="order">
+          <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <defs><path id="ring" d="M100 100m-72 0a72 72 0 1 1 144 0a72 72 0 1 1-144 0"/></defs>
+            <circle cx="100" cy="100" r="94"/><circle cx="100" cy="100" r="86" class="thin"/><circle cx="100" cy="100" r="58" class="thin"/>
+            <text class="ring"><textPath href="#ring" textLength="446" lengthAdjust="spacing">TRANSLATION • ПЕРЕВОД • TARJIMA •</textPath></text>
+            <text class="mark" x="100" y="112" text-anchor="middle">BOLDS</text>
+          </svg>
           <h2 data-i18n="card.title">Narxini bilib oling</h2>
           <p class="quote__sub" data-i18n="form.sub">Maʼlumot qoldiring — narx va muddatni aniqlashtiramiz.</p>
           <form id="leadForm" method="post" novalidate>
@@ -154,7 +165,7 @@
       </div>
     </section>
 
-    <section class="trust" data-i18n-label="trust.label" aria-label="Qisqacha">
+    <section class="trust dark" data-i18n-label="trust.label" aria-label="Qisqacha">
       <ul class="container trust__list" id="trustList"><li><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg><div><strong>16</strong><span>tarjima tili</span></div></li><li><svg width="24" height="24" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"></path></svg><div><strong>6</strong><span>xizmat turi</span></div></li><li><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"></circle><path d="m9.500 9 1.8 1.8L14.5 7.600M8.500 14l-1.500 7 5-2.500 5 2.500-1.500-7"></path></svg><div><strong>Notarial tasdiq</strong><span>kerak boʻlsa</span></div></li><li><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4"></path></svg><div><strong>NDA</strong><span>tashkilotlar bilan</span></div></li><li><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><div><strong>09:00–17:00</strong><span>Ish vaqti, Du–Ju</span></div></li></ul>
     </section>
 
@@ -193,7 +204,7 @@
       </div>
     </section>
 
-    <section class="section section--tint" id="guide">
+    <section class="section dark" id="guide">
       <div class="container">
         <header class="head"><h2 data-i18n="guide.title">Qaysi yoʻl kerak?</h2><p data-i18n="guide.sub">Hujjat qayerga topshirilishiga qarab tasdiqlash turi farq qiladi.</p></header>
         <ul class="guide">
@@ -266,14 +277,30 @@
       </div>
     </section>
 
-    <section class="section" id="process">
+    <section class="section dark" id="process">
       <div class="container">
         <header class="head"><h2 data-i18n="process.title">Qanday ishlaymiz</h2><p data-i18n="process.sub">Hujjatni yuborishdan topshirishgacha toʻrt qadam.</p></header>
-        <ol class="steps" id="stepList"><li class="card"><b aria-hidden="true">1</b><h3>Hujjatni yuborasiz</h3><p>Telegram orqali fayl yoki rasmini yuboring, yoxud formani toʻldiring.</p></li><li class="card"><b aria-hidden="true">2</b><h3>Narx va muddat</h3><p>Hajmni baholaymiz, narx va muddatni siz bilan kelishib olamiz.</p></li><li class="card"><b aria-hidden="true">3</b><h3>Tarjima va tahrir</h3><p>Tarjima qilamiz, tahrirlaymiz va kerak boʻlsa notarial tasdiqlaymiz.</p></li><li class="card"><b aria-hidden="true">4</b><h3>Topshirish</h3><p>Tayyor hujjatni ofisdan olasiz.</p></li></ol>
+        <div class="scene" id="scene">
+          <div class="doc" aria-hidden="true">
+            <div class="doc__sheet">
+              <div class="doc__glyphs"><span class="doc__src">Я</span><span class="doc__dst">A</span></div>
+              <div class="doc__lines"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="doc__scan"></div>
+              <div class="doc__seal"><span>BOLDS</span></div>
+              <div class="doc__apostille"><b data-i18n="guide.apostille.name">Apostil</b></div>
+            </div>
+            <ul class="doc__legend">
+              <li class="l-translate" data-i18n="process.items.2.title">Tarjima va tahrir</li>
+              <li class="l-notary" data-i18n="trust.notary">Notarial tasdiq</li>
+              <li class="l-apostille" data-i18n="guide.apostille.name">Apostil</li>
+            </ul>
+          </div>
+          <ol class="steps" id="stepList"><li class="card"><b aria-hidden="true">1</b><h3>Hujjatni yuborasiz</h3><p>Telegram orqali fayl yoki rasmini yuboring, yoxud formani toʻldiring.</p></li><li class="card"><b aria-hidden="true">2</b><h3>Narx va muddat</h3><p>Hajmni baholaymiz, narx va muddatni siz bilan kelishib olamiz.</p></li><li class="card"><b aria-hidden="true">3</b><h3>Tarjima va tahrir</h3><p>Tarjima qilamiz, tahrirlaymiz va kerak boʻlsa notarial tasdiqlaymiz.</p></li><li class="card"><b aria-hidden="true">4</b><h3>Topshirish</h3><p>Tayyor hujjatni ofisdan olasiz.</p></li></ol>
+        </div>
       </div>
     </section>
 
-    <section class="section section--tint section--tight" id="languages">
+    <section class="section dark" id="languages">
       <div class="container">
         <header class="head"><h2 data-i18n="languages.title">Tillar</h2><p data-i18n="languages.sub">Kerakli til yoki juftlik roʻyxatda boʻlmasa, menejerdan soʻrang.</p></header>
         <ul class="langs" id="langList"><li><b aria-hidden="true">uz</b><span>Oʻzbek</span></li><li><b aria-hidden="true">ru</b><span>Rus</span></li><li><b aria-hidden="true">en</b><span>Ingliz</span></li><li><b aria-hidden="true">de</b><span>Nemis</span></li><li><b aria-hidden="true">fr</b><span>Fransuz</span></li><li><b aria-hidden="true">es</b><span>Ispan</span></li><li><b aria-hidden="true">it</b><span>Italyan</span></li><li><b aria-hidden="true">tr</b><span>Turk</span></li><li><b aria-hidden="true">ar</b><span>Arab</span></li><li><b aria-hidden="true">zh</b><span>Xitoy</span></li><li><b aria-hidden="true">ko</b><span>Koreys</span></li><li><b aria-hidden="true">ja</b><span>Yapon</span></li><li><b aria-hidden="true">kk</b><span>Qozoq</span></li><li><b aria-hidden="true">ky</b><span>Qirgʻiz</span></li><li><b aria-hidden="true">tg</b><span>Tojik</span></li><li><b aria-hidden="true">fa</b><span>Fors</span></li></ul>
@@ -301,10 +328,10 @@
       </div>
     </section>
 
-    <section class="section section--tint" id="contact">
+    <section class="section dark" id="contact">
       <div class="container">
         <header class="head"><h2 data-i18n="contacts.title">Aloqa</h2><p data-i18n="contacts.sub">Qoʻngʻiroq qiling yoki ofisimizga keling.</p></header>
-        <div class="office">
+        <div class="office paper">
           <div>
             <address class="contacts" id="contacts"><div><span>Manzil</span><div>Toshkent, Chilonzor tumani, Furqat koʻchasi, 11A</div></div><div><span>Ish vaqti</span><div>Du–Ju 09:00–17:00</div></div><div><span>Telefon</span><div><a href="tel:+998770002200">+998 77 000 22 00</a></div></div></address>
             <div class="maplinks" id="mapLinks"><a href="https://www.google.com/maps/search/?api=1&amp;query=41.30813,69.24510" target="_blank" rel="noopener noreferrer" class=""><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Google Maps</a><a href="https://yandex.uz/maps/?pt=69.24510,41.30813&amp;z=17&amp;l=map" target="_blank" rel="noopener noreferrer" class=""><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Yandex Maps</a></div>
@@ -329,7 +356,7 @@
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer dark">
     <div class="container footer__inner">
       <div class="footer__brand">
         <a class="footer__logo" href="#top"><img src="assets/img/logo-light.png" srcset="assets/img/logo-light.png 1x, assets/img/logo-light@1.25x.png 1.25x, assets/img/logo-light@1.5x.png 1.5x, assets/img/logo-light@2x.png 2x, assets/img/logo-light@2.5x.png 2.5x, assets/img/logo-light@3x.png 3x" width="161" height="30" alt="Bold Steps" loading="lazy"></a>
@@ -361,7 +388,7 @@
 
   <a class="totop" id="toTop" href="#top" data-i18n-label="a11y.top" aria-label="Yuqoriga" hidden><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 
-  <div class="mbar">
+  <div class="mbar dark">
     <a class="btn btn--outline" id="barCall" href="tel:+998770002200" data-i18n="cta.call">Qoʻngʻiroq</a>
     <a class="btn btn--outline" id="barTelegram" target="_blank" rel="noopener noreferrer" hidden>Telegram</a>
     <a class="btn btn--accent" href="#order" data-i18n="cta.quote">Narxini bilish</a>

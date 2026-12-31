@@ -55,8 +55,9 @@ Server boshqa domenda boʻlsa, CORS ruxsati kerak. Tekshiruv va spamdan himoyani
 
 ## Brend qoidalari
 
-- Yorugʻ korporativ uslub: hero foni `#EEF2F6`, boʻlimlar oq / `#F6F8FA`, matn `#0B1B2B`, ikkinchi darajali matn `#4C5865`. Toʻq fon faqat yuqori qator, tashkilotlar kartasi va footerda.
-- Yagona urgʻu rangi toʻq sariq `#FF5A1F` (tugma matni toʻq — kontrast uchun); och fonda mayda matn uchun `#B23C0D`.
+- Uslub: toʻq siyoh `#0A0F1C`, yorqin toʻq sariq `#FF5A1F`, iliq krem `#F4EBDD`. Yuzani `.dark` / `.paper` klasslari belgilaydi.
+- Kremda mayda toʻq sariq matn uchun `#A8370A` (kontrast). Toʻq sariq tugma matni toʻq.
+- `assets/js/fx.js`: hero soʻzi, muhr animatsiyasi va jarayon sahnasi. Usiz ham sahifa toʻliq koʻrinadi.
 - Shrift saytning oʻzida (`assets/fonts/`, OFL): Onest 400–800. Stok rasm ishlatilmaydi.
 - Bitta forma: hero dagi "Narxini bilib oling" kartasi (`#order`). `href="#order"` havolalari formaga olib boradi, `data-service` xizmatni tanlab qoʻyadi. "Javobni qayerga beraylik" tanlovi `comment` maydoniga qoʻshib yuboriladi.
 - 768px gacha pastda doimiy "Qoʻngʻiroq / Narxini bilish" paneli (Telegram toʻldirilsa, qoʻngʻiroq oʻrnida Telegram).
